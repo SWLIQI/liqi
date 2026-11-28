@@ -2,6 +2,8 @@
 
 [中文版 README](README.md) · **English**
 
+![liqi-video-forge: prompts aren’t written, they’re compiled — and gated](assets/README-hero-en.png)
+
 Turn a story, a screenplay or a rough storyboard into **production-ready prompts you can paste
 straight into an AI video model** — and build the asset, screenplay and acting layers upstream
 instead of patching them afterwards.
@@ -57,6 +59,8 @@ This skill breaks that into layers you can check mechanically:
 | Spatial layer | Step 3 | axis three states, four blocking elements, framing-radius rule |
 | Audiovisual layer | Step 3 | three-task rule, colour budget, anti-adjective translation |
 | QC layer | Step 4 | P0–P2 gates, three-step re-verification, content-risk loop |
+
+![Six layers resolved, six gates sweeping them up: screenplay → assets → acting → space → audiovisual → QC, compiled into a shot pack](assets/README-pipeline.png)
 
 ### Two beliefs that run through everything
 
@@ -149,6 +153,8 @@ node scripts/gates_stats.mjs <dir>
 Package mode uses `LIQI_PACKAGE_CHECK=1` so the test does not read or modify installed copies. External copy sync remains unchecked, and unchecked is not pass.
 
 **Any ERROR blocks delivery.**
+
+![The real ledger from the golden sample: six gates run end to end, 0 blockers, gate coverage 18/18, plus 6 wording warnings and 1 item left for human review](assets/README-gate-ledger.png)
 
 The five checkers `check_prompt.mjs`, `check_prompt_h3.mjs`, `check_style.mjs`, `audit_literal.py`
 and `audit_risk.py` append every run to a `.gates.jsonl` next to the file being checked

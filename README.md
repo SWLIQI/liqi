@@ -1,6 +1,8 @@
 # liqi-video-forge
 
-**English README** · 中文版
+[English README](README.en.md) · **中文版**
+
+![liqi-video-forge：提示词不是写出来的，是编译出来、再过六道门的](assets/README-hero-zh.png)
 
 把故事、剧本或已有分镜，整理成**可直接投喂 AI 视频模型的提示词包**，
 并在上游补齐资产、剧本、表演三层。
@@ -60,6 +62,8 @@ node skills/liqi-crew/scripts/check_crew.mjs
 | 空间层（Step 3）   | 轴线三态、站位四要素、取景半径铁律           |
 | 视听层（Step 3）   | 三任务法则、光色预算、反形容词转译           |
 | 质控层（Step 4）   | P0~P2 三级门禁、三步复验、过审双向闭环      |
+
+![六层落下，六道门收回：剧本 → 资产 → 表演 → 空间 → 视听 → 质控，编译成镜头包，再过六道门](assets/README-pipeline.png)
 
 ### 两条贯穿全流程的信念
 
@@ -166,6 +170,8 @@ node scripts/gates_stats.mjs <目录> [--fail-on-stall]   # 后者给 CI：连�
 ```
 
 **有 ERROR 不许交付。**
+
+![黄金样例的真实账本：六道门全跑过，阻断 0，门覆盖 18/18，另 6 条措辞提醒、1 项待人工确认](assets/README-gate-ledger.png)
 
 `check_prompt.mjs` / `check_prompt_h3.mjs` / `check_style.mjs` / `audit_literal.py` / `audit_risk.py`
 六个脚本默认把每次运行写进**被校验文件同目录**的 `.gates.jsonl`（v5.37.1 起含 `audit_project.py` / `audit_contract.py`）（`--no-log` 关闭；写入失败静默跳过，
