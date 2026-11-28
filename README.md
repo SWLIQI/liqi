@@ -1,5 +1,7 @@
 # liqi-video-forge
 
+[![version](https://img.shields.io/badge/version-v7.5.3-A63A24?style=flat-square)](https://github.com/SWLIQI/liqi) [![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square)](https://github.com/SWLIQI/liqi#交付前必跑) [![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square)](LICENSE) [![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)](#)
+
 [English README](README.en.md) · **中文版**
 
 ![liqi-video-forge：提示词不是写出来的，是编译出来、再过六道门的](assets/README-hero-zh.png)
@@ -20,6 +22,8 @@ git clone https://github.com/SWLIQI/liqi   # 根目录即主包，放进 skills/
 当前版本 **v7.5.3**。仓库根目录是主包；`skills/` 下另有独立专家团和五款专精包。
 
 > **名字**：skill 的 `name` 是 `liqi-video-forge`。旧中文品牌名已停用；历史文档里的旧称呼按 `liqi-video-forge` 理解即可。
+
+**跳读**：[它解决什么问题](#它解决什么问题) · [交付前必跑](#交付前必跑) · [真实成品](examples/黄金样例_A2_夜巡/包.md) · [目录结构](#目录结构) · [边界](#边界)
 
 ---
 
@@ -172,6 +176,8 @@ node scripts/gates_stats.mjs <目录> [--fail-on-stall]   # 后者给 CI：连�
 **有 ERROR 不许交付。**
 
 ![黄金样例的真实账本：六道门全跑过，阻断 0，门覆盖 18/18，另 6 条措辞提醒、1 项待人工确认](assets/README-gate-ledger.png)
+
+这张账本是谁跑出来的：完整成品在 [`examples/黄金样例_A2_夜巡/包.md`](examples/黄金样例_A2_夜巡/包.md)，从镜号、出场人物内联、画风压句到光色预算全在文件里，不需要看文档解释。
 
 `check_prompt.mjs` / `check_prompt_h3.mjs` / `check_style.mjs` / `audit_literal.py` / `audit_risk.py`
 六个脚本默认把每次运行写进**被校验文件同目录**的 `.gates.jsonl`（v5.37.1 起含 `audit_project.py` / `audit_contract.py`）（`--no-log` 关闭；写入失败静默跳过，

@@ -1,5 +1,7 @@
 # liqi-video-forge
 
+![version](https://img.shields.io/badge/version-v7.5.3-A63A24?style=flat-square) ![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square) ![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)
+
 [中文版 README](README.md) · **English**
 
 ![liqi-video-forge: prompts aren’t written, they’re compiled — and gated](assets/README-hero-en.png)
@@ -17,6 +19,8 @@ git clone https://github.com/SWLIQI/liqi   # repo root is the skill; drop into s
 Current version **v7.5.3**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.
 
 > **Names**: the skill `name` is `liqi-video-forge`. The old Chinese brand name is retired; where historical documents still mention it, read it as `liqi-video-forge`.
+
+**Jump to**: [Why this exists](#why-this-exists) · [Mandatory checks before delivery](#mandatory-checks-before-delivery) · [A real pack](examples/黄金样例_A2_夜巡/包.md) · [Repository layout](#repository-layout) · [Boundaries](#boundaries)
 
 ---
 
@@ -155,6 +159,8 @@ Package mode uses `LIQI_PACKAGE_CHECK=1` so the test does not read or modify ins
 **Any ERROR blocks delivery.**
 
 ![The real ledger from the golden sample: six gates run end to end, 0 blockers, gate coverage 18/18, plus 6 wording warnings and 1 item left for human review](assets/README-gate-ledger.png)
+
+Where that ledger came from: the finished pack sits at [`examples/黄金样例_A2_夜巡/包.md`](examples/黄金样例_A2_夜巡/包.md) — shot numbers, inlined identity, style lock, light budget, all in the file itself.
 
 The five checkers `check_prompt.mjs`, `check_prompt_h3.mjs`, `check_style.mjs`, `audit_literal.py`
 and `audit_risk.py` append every run to a `.gates.jsonl` next to the file being checked
