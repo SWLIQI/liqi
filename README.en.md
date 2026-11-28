@@ -6,6 +6,12 @@ Turn a story, a screenplay or a rough storyboard into **production-ready prompts
 straight into an AI video model** — and build the asset, screenplay and acting layers upstream
 instead of patching them afterwards.
 
+> **TL;DR** — script in, shot pack out, six mechanical gates in between: **57** style anchors (50 resolved) · **69** checker scripts · **6** delivery gates · **no ERROR, no delivery**.
+
+```bash
+git clone https://github.com/SWLIQI/liqi   # repo root is the skill; drop into skills/ as liqi-video-forge
+```
+
 Current version **v7.5.3**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.
 
 > **Names**: the skill `name` is `liqi-video-forge`. The old Chinese brand name is retired; where historical documents still mention it, read it as `liqi-video-forge`.
