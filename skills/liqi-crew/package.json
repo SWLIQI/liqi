@@ -1,0 +1,11 @@
+{
+  "name": "liqi-crew",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check_crew.mjs",
+    "test:base": "node base/scripts/check_skill.mjs base",
+    "test:full": "node scripts/run_base_checks.mjs"
+  }
+}

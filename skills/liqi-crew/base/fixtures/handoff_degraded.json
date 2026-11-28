@@ -1,0 +1,28 @@
+{
+  "schema": "liqi.handoff.v1",
+  "task_id": "夜巡_EP01",
+  "surface": { "model": "2.0", "ratio": "16:9", "track": "国内面" },
+  "handoff": {
+    "skeleton_from": { "skill": "liqi-video-forge", "shots": 1 },
+    "diagnosis_from": {
+      "skill": "cinematic-video-prompt-engineer",
+      "available": false,
+      "degraded": {
+        "reason": "本机未安装该 skill",
+        "fallback": "改用 liqi Step 4 人工复核清单逐镜核（不降标准，只换手段）",
+        "recorded": true
+      }
+    },
+    "checklist_from": { "skill": "ai-shortfilm-prompts", "available": true }
+  },
+  "shots": [
+    {
+      "shot_id": "S01P01",
+      "duration": 5,
+      "skeleton": "楼道空镜：全景平视固定，唯一实用光源是尽头那盏白炽灯，暗部压到旧木暗褐。",
+      "assets": ["CHR-1"],
+      "hard_items": ["铁皮手电 = 有划痕灯罩"]
+    }
+  ],
+  "_note": "降级样例：diagnosis 段缺席但写了 degraded 三件套 → 合格。包首行需另标【降级】。"
+}

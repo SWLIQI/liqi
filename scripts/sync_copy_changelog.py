@@ -47,6 +47,24 @@ def entry_version(entry):
     return m.group(1) if m else None
 
 
+def merge_text(main_txt, copy_txt, version):
+    """返回 (合成文本, 保留的自有条数)。**纯函数**：不读盘不写盘，方便被 sync_copies 复用。
+
+    v7.1.0 修：此前 sync_copies 对专家团副本**盲目整体覆盖 CHANGELOG.md**，
+    等这套「抽自有条目 → 插回最前」的合并逻辑真正跑到时，自有条目早被抹掉了。
+    顺序错一步，脚本等于永远合并不到东西——而 check_copies 不比对 CHANGELOG，没人会报警。
+    现在合并逻辑抽成纯函数，同步器在覆盖前先调用它。
+    """
+    main_head, main_entries = split_entries(main_txt)
+    _, copy_entries = split_entries(copy_txt)
+    owned = [e for e in copy_entries if entry_version(e) == version]
+    main_entries = [e for e in main_entries if entry_version(e) != version]
+    out = main_head + "\n" + "\n".join(owned + main_entries)
+    if not out.endswith("\n"):
+        out += "\n"
+    return out, len(owned)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("main_changelog")
@@ -60,26 +78,17 @@ def main():
             print("E-INPUT：找不到 %s" % p)
             return 2
 
-    main_head, main_entries = split_entries(open(args.main_changelog, encoding="utf-8").read())
-    _, copy_entries = split_entries(open(args.copy_changelog, encoding="utf-8").read())
+    main_txt = open(args.main_changelog, encoding="utf-8").read()
+    copy_txt = open(args.copy_changelog, encoding="utf-8").read()
 
-    # 抽副本自有条目（按版本号精确匹配；可能有多个同版本条目，全抽）
-    owned = [e for e in copy_entries if entry_version(e) == args.copy_version]
-    if not owned:
+    out, kept = merge_text(main_txt, copy_txt, args.copy_version)
+    if not kept:
         print("W-INPUT：副本 CHANGELOG 里找不到「## %s」条目——若确实没有自有版本线，无需本脚本" % args.copy_version)
         return 0
 
-    # 主库条目里去掉与副本自有同版本的（不应发生，防御）
-    main_entries = [e for e in main_entries if entry_version(e) != args.copy_version]
-
-    out = main_head + "\n" + "\n".join(owned + main_entries)
-    # 规范：确保条目之间恰好一个换行间隔由各条目自带；头部与第一条之间补空行
-    if not out.endswith("\n"):
-        out += "\n"
-
     print("主库 %s → 副本 %s" % (args.main_changelog, args.copy_changelog))
-    print("  保留副本自有条目：%s（%d 条）" % (args.copy_version, len(owned)))
-    print("  主库条目 %d 条 ／ 合成后 %d 字符" % (len(main_entries), len(out)))
+    print("  保留副本自有条目：%s（%d 条）" % (args.copy_version, kept))
+    print("  合成后 %d 字符" % len(out))
 
     if args.dry_run:
         print("  --dry-run：未写入")

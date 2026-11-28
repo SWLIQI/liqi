@@ -1,0 +1,118 @@
+{
+  "schema": "liqi.fixtures.v1",
+  "_note": "G3 硬断言清单：好包必绿、坏包必红且点名期望码。任何一例偏离即判红——防止判据自己漂了还被当成『样例都过』。期望值全部为 2026-11-25 实测记录，改判据必须同步改此表。",
+  "cases": [
+    {
+      "file": "good_minimal.md",
+      "kind": "good",
+      "why": "最小合规包：单镜 5s，六段正文齐全，参数行与标题同值",
+      "gates": [
+        {
+          "tool": "check_prompt",
+          "cmd": ["node", "scripts/check_prompt.mjs", "{file}", "--surface", "cn", "--no-log"],
+          "expect_exit": [0],
+          "must_contain": ["0 error"],
+          "must_not_contain": ["[ERROR]", "[阻断]"]
+        },
+        {
+          "tool": "audit_project",
+          "cmd": ["python", "scripts/audit_project.py", "{file}", "--no-log"],
+          "expect_exit": [4],
+          "must_contain": ["0 error"],
+          "must_not_contain": ["[ERROR]"]
+        },
+        {
+          "tool": "audit_literal",
+          "cmd": ["python", "scripts/audit_literal.py", "{file}", "--no-log"],
+          "expect_exit": [0],
+          "must_contain": ["未检出抽象表述候选"],
+          "must_not_contain": ["类别："]
+        },
+        {
+          "tool": "audit_risk",
+          "cmd": ["python", "scripts/audit_risk.py", "{file}", "--no-log"],
+          "expect_exit": [0],
+          "must_contain": ["无可复制正文触发任何高危词"],
+          "must_not_contain": ["极高危"]
+        }
+      ]
+    },
+    {
+      "file": "bad/01_dur_mismatch.md",
+      "kind": "bad",
+      "why": "单点违规：标题 5s / 参数行 8s。check_prompt 与 audit_project 必须同码同判（v6.25.0 补齐的双轨缺口）",
+      "gates": [
+        {
+          "tool": "check_prompt",
+          "cmd": ["node", "scripts/check_prompt.mjs", "{file}", "--surface", "cn", "--no-log"],
+          "expect_exit": [1],
+          "must_contain": ["E-PARAM-DUR-MISMATCH"],
+          "must_not_contain": []
+        },
+        {
+          "tool": "audit_project",
+          "cmd": ["python", "scripts/audit_project.py", "{file}", "--no-log"],
+          "expect_exit": [1],
+          "must_contain": ["E-PARAM-DUR-MISMATCH"],
+          "must_not_contain": []
+        }
+      ]
+    },
+    {
+      "file": "bad/02_no_duration_param.md",
+      "kind": "bad",
+      "why": "单点违规：整块没有 # duration 参数行，只有标题写了 5s",
+      "gates": [
+        {
+          "tool": "audit_project",
+          "cmd": ["python", "scripts/audit_project.py", "{file}", "--no-log"],
+          "expect_exit": [1],
+          "must_contain": ["E-PARAM-DUR-MISSING"],
+          "must_not_contain": []
+        }
+      ]
+    },
+    {
+      "file": "bad/03_identity_not_inline.md",
+      "kind": "bad",
+      "why": "单点违规：@老周 在站位行出场，但没有『出场人物：老周——外形』内联行，逐镜被单独复制后模型不知道老周长什么样",
+      "gates": [
+        {
+          "tool": "check_prompt",
+          "cmd": ["node", "scripts/check_prompt.mjs", "{file}", "--surface", "cn", "--no-log"],
+          "expect_exit": [1],
+          "must_contain": ["E-IDENTITY-NOT-INLINE"],
+          "must_not_contain": []
+        }
+      ]
+    },
+    {
+      "file": "bad/04_abstract_slop.md",
+      "kind": "bad",
+      "why": "单点违规：正文堆『电影感 / 质感拉满 / 氛围感』等摄影术语类抽象词",
+      "gates": [
+        {
+          "tool": "audit_literal",
+          "cmd": ["python", "scripts/audit_literal.py", "{file}", "--no-log"],
+          "expect_exit": [2],
+          "must_contain": ["类别：D"],
+          "must_not_contain": ["未检出"]
+        }
+      ]
+    },
+    {
+      "file": "bad/05_risk_word.md",
+      "kind": "bad",
+      "why": "单点违规：写实血迹，触发内容审核极高危词",
+      "gates": [
+        {
+          "tool": "audit_risk",
+          "cmd": ["python", "scripts/audit_risk.py", "{file}", "--no-log"],
+          "expect_exit": [1],
+          "must_contain": ["极高危词"],
+          "must_not_contain": ["无可复制正文"]
+        }
+      ]
+    }
+  ]
+}

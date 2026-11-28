@@ -41,37 +41,69 @@ ROOT = os.path.dirname(HERE)                 # 主库根（目录名已不参与
 SKILLS_DIR = os.path.dirname(ROOT)
 USER_DIR = os.path.dirname(SKILLS_DIR)
 
-# 副本定位（v6.0.0 修正）
+# 副本定位（v6.20.1 再次修正）
 #
-# 旧版把副本路径写成「ROOT 的兄弟目录」，前提是主库在 ~/.workbuddy/skills/ 下。
-# 主库搬到桌面后，SKILLS_DIR 变成 Desktop，于是跑去 C:\Users\张\Desktop\liqi专家团 找副本，
-# 找不到就报「单副本环境，不适用」——又一次退化成假绿。副本的真实位置与主库放哪儿无关，
-# 所以改成按固定安装位搜索，并额外 glob 插件目录（市场名可能不是 my-experts）。
+# v6.0.0 那版把副本路径改成「按固定安装位搜索 + glob 市场目录」，解决了改名失效，
+# 但埋了更隐蔽的一个坑：**它找的是市场里的源目录，不是真正在跑的那份**。
+#
+# 2026-11-10 实测暴露：plugins/marketplaces/experts/... 是 6.19.10，
+# 而真正安装运行的是 plugins/cache/my-experts/liqi-crew/1.4.0 —— 规则停在 **5.41.1**（10-22），
+# 落后十几个版本，连「工作流_写镜细则」都还没有。三副本检查却一直报「一致」，
+# 因为它核对的是那份没安装的源目录。
+#
+# 教训与 v6.0.0 同源：**校验的对象必须是真实生效的那个**，不是名字最像的那个。
+# 现在优先读 installed_plugins.json 的 installPath（那是运行时真正加载的位置），
+# 读不到才回落到市场源目录。
 def _home_workbuddy():
     return os.path.join(os.path.expanduser("~"), ".workbuddy")
 
 
+def _installed_crew_roots():
+    """从 installed_plugins.json 取 liqi-crew 的真实安装位置（运行时加载的那份）。"""
+    p = os.path.join(_home_workbuddy(), "plugins", "installed_plugins.json")
+    out = []
+    if not os.path.isfile(p):
+        return out
+    try:
+        data = json.loads(open(p, encoding="utf-8").read())
+    except (ValueError, OSError):
+        return out
+    for key, recs in (data.get("plugins") or {}).items():
+        if not key.startswith("liqi-crew@"):
+            continue
+        for r in (recs if isinstance(recs, list) else [recs]):
+            ip = (r or {}).get("installPath")
+            if not ip:
+                continue
+            cand = os.path.join(ip, "skills", "liqi-crew-orchestrator")
+            if os.path.isdir(cand):
+                out.append(cand)
+    return out
+
+
 def _find_copies():
     root_dir = os.path.join(_home_workbuddy(), "skills")
-    crew_roots = []
-    for base in (os.path.join(_home_workbuddy(), "plugins", "marketplaces"),
-                 os.path.join(_home_workbuddy(), "plugins")):
-        if not os.path.isdir(base):
-            continue
-        try:
-            for mp in sorted(os.listdir(base)):
-                for rel in (("plugins", "liqi-crew", "skills", "liqi-crew-orchestrator"),
-                            ("liqi-crew", "skills", "liqi-crew-orchestrator")):
-                    p = os.path.join(base, mp, *rel)
-                    if os.path.isdir(p):
-                        crew_roots.append(p)
-        except OSError:
-            pass
+    crew_roots = _installed_crew_roots()
+    if not crew_roots:
+        # 没安装记录时才回落到市场源目录（此时校验的是「准备装的那份」）
+        for base in (os.path.join(_home_workbuddy(), "plugins", "marketplaces"),
+                     os.path.join(_home_workbuddy(), "plugins")):
+            if not os.path.isdir(base):
+                continue
+            try:
+                for mp in sorted(os.listdir(base)):
+                    for rel in (("plugins", "liqi-crew", "skills", "liqi-crew-orchestrator"),
+                                ("liqi-crew", "skills", "liqi-crew-orchestrator")):
+                        p = os.path.join(base, mp, *rel)
+                        if os.path.isdir(p):
+                            crew_roots.append(p)
+            except OSError:
+                pass
     return [
         ("liqi专家团", [os.path.join(root_dir, "liqi专家团"),
                     os.path.join(SKILLS_DIR, "liqi专家团")]),
         ("liqi-crew(插件)", crew_roots or [
-            os.path.join(_home_workbuddy(), "plugins", "marketplaces", "my-experts", "plugins",
+            os.path.join(_home_workbuddy(), "plugins", "marketplaces", "experts", "plugins",
                          "liqi-crew", "skills", "liqi-crew-orchestrator")]),
     ]
 
@@ -186,6 +218,21 @@ def list_files(d):
     return out
 
 
+def list_files_rec(d):
+    """递归列文件（相对路径 → 绝对路径）。fixtures/ 有 bad/ 子目录，list_files 只看一层会漏。"""
+    out = {}
+    if not os.path.isdir(d):
+        return out
+    for base, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in SKIP_NAMES]
+        for name in sorted(files):
+            if name.startswith(".") or os.path.splitext(name)[1] in SKIP_SUFFIX:
+                continue
+            p = os.path.join(base, name)
+            out[os.path.relpath(p, d).replace(os.sep, "/")] = p
+    return out
+
+
 # 安装镜像（v6.19.1）
 #
 # 事故：WorkBuddy 实际加载的是 ~/.workbuddy/skills/<name>/ 这一份，而副本定位只找
@@ -260,6 +307,7 @@ def base_version_of(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true", help="CI：stdout 只输出 JSON")
+    ap.add_argument("--package", action="store_true", help="只验当前包体；不读取或改写用户已安装副本")
     args = ap.parse_args()
     chatter = sys.stderr if args.json else sys.stdout
 
@@ -288,10 +336,17 @@ def main():
         return skip("当前目录的 SKILL.md name = %s，不是 liqi 系技能包（前置辨识失败）"
                     "——不是本检查的对象" % (ident or "（读不到）"), "非 liqi 系技能包")
 
+    if args.package:
+        return skip("--package：只验当前包体，不读取或改写用户已安装副本；外部副本同步状态未查（未查 ≠ 通过）",
+                    "包体复验，外部安装副本不适用")
+
     main_skill = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
     main_ver, _ = base_version_of(main_skill)
     main_scripts = list_files(os.path.join(ROOT, "scripts"))
     main_refs = list_files(os.path.join(ROOT, "references"))
+    # v6.25.0：fixtures/ 也是判据的一部分——副本少一个反例，那份副本的 G3 就有用例静默缺失，
+    # 而它自己的自测仍会全绿（缺用例不等于失败）。
+    main_fix = list_files_rec(os.path.join(ROOT, "fixtures"))
 
     errors, warns = [], []
     info = []
@@ -349,6 +404,15 @@ def main():
             elif sha(p) != sha(their_refs[name]):
                 diff_refs.append("%s（内容不一致）" % name)
 
+        # 2b) fixtures 逐字节（v6.25.0）：反例包也是判据。递归比（含 bad/ 子目录）。
+        their_fix = list_files_rec(os.path.join(path, "fixtures"))
+        diff_fix = []
+        for name, p in main_fix.items():
+            if name not in their_fix:
+                diff_fix.append("%s（副本缺）" % name)
+            elif sha(p) != sha(their_fix[name]):
+                diff_fix.append("%s（内容不一致）" % name)
+
         # 3) 版本
         txt = open(os.path.join(path, "SKILL.md"), encoding="utf-8").read()
         their_ver, their_base = base_version_of(txt)
@@ -362,6 +426,7 @@ def main():
             "scripts_diff": diff_scripts,
             "scripts_extra": extra,
             "refs_diff": diff_refs,
+            "fix_diff": diff_fix,
             "version_ok": ver_ok,
         })
 
@@ -372,6 +437,10 @@ def main():
         if diff_refs:
             errors.append("%s：references 与主库不一致 %d 处 —— %s"
                           % (label, len(diff_refs), "、".join(diff_refs[:6])))
+        if diff_fix:
+            errors.append("%s：fixtures 与主库不一致 %d 处 —— %s（副本的 G3 会用缺了的反例跑，"
+                          "缺用例不会让自测变红）"
+                          % (label, len(diff_fix), "、".join(diff_fix[:6])))
         if not ver_ok:
             errors.append("%s：底座版本不一致（主库 %s ／ 该副本 version=%s 横幅底座=%s）"
                           % (label, main_ver, their_ver, their_base))
@@ -418,16 +487,18 @@ def main():
     else:
         print("\nliqi 三副本同步检查 —— 主库 v%s\n" % main_ver)
         for s in sections:
-            ok = not s["scripts_diff"] and not s["refs_diff"] and s["version_ok"]
+            ok = not s["scripts_diff"] and not s["refs_diff"] and not s["fix_diff"] and s["version_ok"]
             print("  %s %s（version=%s 底座=%s）"
                   % ("✅" if ok else "❌", s["copy"], s["declared_version"], s["declared_base"]))
-            print("     scripts 差异 %d ／ references 差异 %d ／ 版本一致 %s"
-                  % (len(s["scripts_diff"]), len(s["refs_diff"]),
+            print("     scripts 差异 %d ／ references 差异 %d ／ fixtures 差异 %d ／ 版本一致 %s"
+                  % (len(s["scripts_diff"]), len(s["refs_diff"]), len(s["fix_diff"]),
                      "是" if s["version_ok"] else "否"))
             for d in s["scripts_diff"][:8]:
                 print("       · scripts/%s" % d)
             for d in s["refs_diff"][:8]:
                 print("       · references/%s" % d)
+            for d in s["fix_diff"][:8]:
+                print("       · fixtures/%s" % d)
         if not sections:
             print("  ○ 没有找到任何副本——单副本环境，本项不适用")
         print("")

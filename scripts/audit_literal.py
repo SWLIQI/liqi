@@ -291,6 +291,36 @@ CATEGORY_NAME = {
 HIGH_RISK_CATS = {'A', 'D', 'F', 'K', 'M', 'S'}
 
 
+def build_verbatim(raw):
+    """从包首「〇 风格锚压句」取出压句，另收所有「配色：」句。
+    这些句子是风格锚文件要求**逐字复用**的（锚文件 2.2 明写「三处必须同时出现」），
+    所以它们出现在每一镜里是合规，不是复述冗余、也不是 slop。"""
+    out = []
+    m = re.search(r'〇\s*风格锚压句[^\n]*\n([\s\S]*?)(?=\n(?:#{1,6}\s|[-*]{3,}|镜\s*\d+|【|>)|$)', raw)
+    if m:
+        for x in re.split(r'[。；\n]', m.group(1)):
+            x = x.strip()
+            if len(x) >= 12:
+                out.append(x)
+    for x in re.split(r'[。；\n]', raw):
+        x = x.strip()
+        if x.startswith('配色：') and len(x) >= 8:
+            out.append(x)
+    return out
+
+
+def inside_verbatim(line, mm, allow):
+    for x in allow:
+        if not x:
+            continue
+        st = line.find(x)
+        while st != -1:
+            if st <= mm.start() and mm.end() <= st + len(x):
+                return True
+            st = line.find(x, st + 1)
+    return False
+
+
 def is_body_line(line):
     """判断是否为可复制正文行（排除文档层与容器层）。"""
     s = line.strip()
@@ -362,6 +392,7 @@ def main():
         print('读取失败：', e)
         return 2
 
+    verbatim = build_verbatim(raw)
     lines = raw.splitlines()
 
     # 段/镜标题切分
@@ -407,6 +438,8 @@ def main():
             for mm in pat.finditer(line):
                 if strip_false_positive(line, mm):
                     continue
+                if inside_verbatim(line, mm, verbatim):
+                    continue          # 压句 / 配色句逐字复用，不是抽象表述
                 if cat == 'F' and mm.group(0) == '定格' and \
                         F_FREEZE_CTX.search(line[max(0, mm.start() - 6):mm.end() + 6]):
                     continue

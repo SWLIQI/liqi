@@ -62,10 +62,10 @@ check('CLI 文本模式含医生标题与红黄合计行',
   `首行=${(tr.stdout.split('\n').find((l) => l.includes('环境医生')) || '（无）').trim()}`);
 
 check('PY= 的 MSYS 风格路径可转换（Git Bash 的 command -v 输出 /c/... 时 spawnSync 也能吃下）',
-  toWinPath('/c/Users/张/x.exe') === 'C:/Users/张/x.exe'
+  toWinPath('/c/Users/user/x.exe') === 'C:/Users/user/x.exe'
     && toWinPath('C:/plain/python.exe') === 'C:/plain/python.exe'
     && toWinPath('/usr/bin/python3') === '/usr/bin/python3',
-  `转换示例=${toWinPath('/c/Users/张/x.exe')}（非盘符开头不转，留给非 Windows 语义）`);
+  `转换示例=${toWinPath('/c/Users/user/x.exe')}（非盘符开头不转，留给非 Windows 语义）`);
 
 console.log(`结果：${pass} 过 / ${fail} 败`);
 process.exit(fail > 0 ? 1 : 0);

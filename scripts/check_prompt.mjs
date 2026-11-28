@@ -136,6 +136,32 @@ const NEGATION_PATTERNS = [
 // 限定式（允许出现在正文）：告诉模型"只画什么"，不是"不要画什么"
 const LIMITER_OK = /仅[一-龥]{1,10}|只(有|含|露|现|留)[一-龥]{0,8}/;
 
+// v7.5.0：压句与配色句由风格锚文件规定「逐字复用、三处必须同时出现」，
+// 因此它们出现在每镜里既不是 slop 也不是复述冗余。从包首「〇 风格锚压句」抽出来，命中前先扣掉。
+function extractVerbatimAnchor(text) {
+  const out = [];
+  const m = text.match(/〇\s*风格锚压句[^\n]*\n([\s\S]*?)(?=\n(?:#{1,6}\s|[-*]{3,}|镜\s*\d+|【|>)|$)/);
+  if (m) {
+    for (const x of m[1].split(/[。；\n]/)) {
+      const t = x.trim();
+      if (t.length >= 12) out.push(t);
+    }
+  }
+  for (const x of text.split(/[。；\n]/)) {
+    const t = x.trim();
+    if (t.startsWith('配色：') && t.length >= 8) out.push(t);
+  }
+  return out;
+}
+
+function hasAnchorSection(text) {
+  // 九段锚体例（「〇 三锁声明与风格锚（九段）」）本来没有独立压句段，属合法变体，不报。
+  // 但只要包首写了「〇 …压句」段却抽不出句子（空段 / 残句），仍按「压句段在但没内容」报——
+  // 那才是门空转。
+  if (/〇[^\n]*压句/.test(text)) return false;
+  return /〇[^\n]*风格锚/.test(text);
+}
+
 // slop 词黑名单
 const SLOP_WORDS = [
   '电影感', '高级感', '氛围感', '大片感', '质感拉满', '细节丰富', '极其',
@@ -254,6 +280,33 @@ function extractQuoted(text) {
   return out;
 }
 
+// v6.25.0 · 时长双写一致性（文档级配对）
+// 标题「镜1｜楼道空镜（5s）」与参数行「# duration: 5s」是同一件事写两遍，改一处忘另一处是最常见的
+// 交付事故。splitBlocks 在首个 ``` 围栏处截断，参数行落在块外，块内看不到，只能在文档级配对。
+// 此前 check_prompt 只认标题、静默放过参数行不一致，同包 audit_project 却报 E-PARAM-DUR-MISMATCH
+// ——两台机一台说一台不说（病根 B 规则与判据双轨）。此处补齐同名同码，两机同判。
+function auditDurParity(lines) {
+  const hits = [];
+  const heads = [];
+  lines.forEach((l, i) => {
+    if (l.includes('→')) return;
+    if (/^(?:镜|段)\s*\d+[A-Za-z]?\s*｜/.test(l)) heads.push(i);
+  });
+  heads.forEach((s, k) => {
+    const e = k + 1 < heads.length ? heads[k + 1] : lines.length;
+    const mH = /[（(]\s*(\d+(?:\.\d+)?)\s*s(?:[\s·・,，|｜\-—/][^)）]*)?[)）]/.exec(lines[s]);
+    let mP = null;
+    for (let i = s + 1; i < e; i++) {
+      const m = /duration\s*[：:]\s*(\d+(?:\.\d+)?)\s*s/i.exec(lines[i]);
+      if (m) { mP = m; break; }
+    }
+    if (mH && mP && Math.abs(parseFloat(mH[1]) - parseFloat(mP[1])) > 1e-6) {
+      hits.push({ title: lines[s].trim(), head: parseFloat(mH[1]), param: parseFloat(mP[1]) });
+    }
+  });
+  return hits;
+}
+
 function splitBlocks(lines) {
   // 镜块标题：行首「镜 N｜」，必须有全角竖线分隔符才算标题。
   // 注：早期正则只要求 ^镜\s*\d，会把「镜 5 收前半段…」这类说明行误判成镜块——
@@ -323,7 +376,14 @@ function capOf(lines, bodyEnd) {
   //   处理：按时长线性放大，**15 秒及以下仍取原值**（不放松既有标准）。
   const header = lines[0] || '';
   let dur = 15;
-  const mHead = /[（(]\s*(\d+(?:\.\d+)?)\s*s\s*[)）]/.exec(header);
+  // v6.20.0（N20）：正则原来要求右括号紧跟 `30s`，抓不到 `（30s · 场 1）` 这种带场景标注的真实写法，
+  //   匹配失败 → 回落默认 15 秒 → 30 秒镜按 15 秒的额度判（800 而非 1600）。
+  //   实测语料：111 条真实镜头标题，旧正则只解析得了 15 条（13.5%），其中 43 条是 >15s 的镜，
+  //   全被按 15s 判、额度少算一半，制造了大量 W-LENGTH-CAP 过度告警（梦中人一个包 37 条）。
+  //   `max(1, dur/15)` 让 ≤15s 的镜 cap 恒等于 base，所以本次修复只影响 >15s 的镜，不放松短镜。
+  //   放开的写法：全角/半角括号、时长后接空格·・,，|｜-—/ 任一分隔符再跟任意标注。
+  //   仍不认：`（约30s）`（约数不是声明时长）、`（30 秒）`（非 s 单位）——回落 15s 属从严兜底。
+  const mHead = /[（(]\s*(\d+(?:\.\d+)?)\s*s(?:[\s·・,，|｜\-—/][^)）]*)?[)）]/.exec(header);
   if (mHead) dur = parseFloat(mHead[1]);
   else {
     const mDur = /duration\s*[：:]\s*(\d+(?:\.\d+)?)\s*s/i.exec(lines.slice(0, bodyEnd).join('\n'));
@@ -387,6 +447,9 @@ function lenDetail(block) {
 // v5.37.1 新增：包级【段缝声明】取值（由 collectIssues 在遍历镜块前填入）。
 // null = 包内未声明段缝方式；否则为 ①/②/③/④（兼容 1~4 数字写法）。
 let PKG_SEAM_MODE = null;
+
+// v7.5.0：包级压句 / 配色句（锚文件要求逐字复用，slop 与复述判定前先扣掉）。
+let PKG_VERBATIM = [];
 
 // v6.14.0：包级【节奏档位】声明（opt-in，来源 script-writing-studio-v2 节奏档位——机制参考零拷贝）。
 // 档位**不改任何阈值**（21e 的三档景别判据有生成物理依据，不因档位放宽）；它做三件事：
@@ -594,18 +657,24 @@ function checkBlock(block, surface, issues, model = { key: '2.5', limit: MODEL_L
     }
   }
 
-  // --- 5. 台词三写一致性（机械只校时间线 + 声音设计两处；镜行尾行内 `台词：` 无机械兜底，人工核）
+  // --- 5. 台词一致性（v7.4.0：一写优先——只写时间轴拍内；声音设计若也写则逐字对账；「三写」口径已废止）
   // 2.5 面（sd25-pe）的时间线在【事件脚本】段内，与 liqi 原格式的「时间线分镜」等价
   const tlSec = sliceSection(lines, /时间线分镜|^时间线[：:]|多镜时间线|^【事件脚本】/, [/^声音设计/, /^刚性约束/, /^Must\s*not/i, /^(?:#|【参数】)\s*(duration|ratio)/i, /^——\s*以下不进正文/, /^【保持一致】/]);
   const sdSec = sliceSection(lines, /^声音设计/, [/^刚性约束/, /^Must\s*not/i, /^(?:#|【参数】)\s*(duration|ratio)/i, /^——\s*以下不进正文/]);
   if (tlSec && sdSec) {
     const a = extractQuoted(tlSec.text);
     const b = extractQuoted(sdSec.text);
-    for (const line of a) if (!b.includes(line)) {
-      add('E-DIALOGUE-MISSING-IN-SOUND', `台词只见于时间线，声音设计缺失：「${line}」`, '台词必须三写且逐字一致（时间线段内 + 镜行尾 + 声音设计对白行）');
-    }
-    for (const line of b) if (!a.includes(line)) {
-      add('E-DIALOGUE-MISSING-IN-TIMELINE', `台词只见于声音设计，时间线缺失：「${line}」`, '台词必须三写且逐字一致（时间线段内 + 镜行尾 + 声音设计对白行）');
+    // v7.4.0：台词只写一处即可（推荐写在时间轴拍内，因为模型是靠它与动作对位的）。
+    // 声音设计里重复一遍同文本会让模型读到两句话，且两处一有出入就漂移；
+    // 因此「声音设计不写台词」= 合规；「两处都写」才逐字对账。silent 段仍建议保留 `对白：无`。
+    // 声音设计里一个引号台词都没有 → 视为「一写」，只认时间轴内联，不做双向对账（v7.4.0）
+    if (b.length > 0) {
+      for (const line of a) if (!b.includes(line)) {
+        add('E-DIALOGUE-MISSING-IN-SOUND', `台词只见于时间线，声音设计缺失：「${line}」`, '台词推荐一写（时间轴拍内 `说话人（括注）：{台词}`）；若声音设计也写了一份，必须与时间轴逐字一致');
+      }
+      for (const line of b) if (!a.includes(line)) {
+        add('E-DIALOGUE-MISSING-IN-TIMELINE', `台词只见于声音设计，时间线缺失：「${line}」`, '台词推荐一写（时间轴拍内）；两处都写才逐字对账，不一致即阻断');
+      }
     }
   } else if (extractQuoted(text).length > 0) {
     if (!tlSec) add('E-SECTION-MISSING', '存在台词但缺少「时间线分镜」小节', '台词须在时间线对应段内出现一次');
@@ -667,12 +736,15 @@ function checkBlock(block, surface, issues, model = { key: '2.5', limit: MODEL_L
     warn('W-ALLOCATION-MISSING', '未声明本镜保真预算（主/次/省）', '预算不声明 = 处处平庸');
   }
 
-  // --- 10. slop 计数
+  // --- 10. slop 计数（v7.5.0：先扣掉压句 / 配色句——它们是锚文件要求逐字复用的）
+  const VERBATIM = PKG_VERBATIM;
+  let scannable = body;
+  for (const v of VERBATIM) scannable = scannable.split(v).join('');
   let slopCount = 0;
   const slopHits = new Set();
   for (const w of SLOP_WORDS) {
     const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-    const m = body.match(re);
+    const m = scannable.match(re);
     if (m) { slopCount += m.length; slopHits.add(w); }
   }
   if (slopCount > 0) {
@@ -1150,6 +1222,32 @@ function checkBlock(block, surface, issues, model = { key: '2.5', limit: MODEL_L
           warn('W-COMBAT-BEAM-FILL', '打斗镜用隔空对波填充，且全程无贴身接触',
             '隔空对波只允许两处：㈠ 高潮大招释放 1~2s（作收束点）；'
             + '㈡ 短暂反制 ≤0.5s 且紧接着必须贴身。其余时间必须给贴身对招');
+        }
+
+        // 22i 每招必须有反馈（v7.5.2 · 吸收阿泽AI 打斗SKILL 的「七环动作链」）：只写「打中了」，
+        // 不写打中之后受力方怎么了 → 模型只能给一个接触帧，随后两人各自复位；观感是「碰一下各回各位」。
+        // 只判「有接触点词、但全段没有任何受力/后果词」这一个确定子集，不与 22a 重复报警。
+        const FEEDBACK = /承压|卸力|余振|震颤|颤抖|微颤|回弹|反弹|缓冲|让位|踉跄|失衡|偏身|偏头|偏转|弹开|滑退|震退|后仰|护住|握持|握紧|脱手|嵌入|凹陷|塌陷|龟裂|碎裂|折断|错位|火星|尘|碎屑|碎渣|喘息|闷哼|单膝|半跪|钉住|顶住|吃住|卸到|卸过|退半步|半步/;
+        // ⚠️ CONTACT 带 /g：上一条 .test 会留 lastIndex，直接复用会漏判——先归零。
+        CONTACT.lastIndex = 0;
+        const contactHit = CONTACT.test(bodyNoDialogue);
+        CONTACT.lastIndex = 0;
+        if (!off.has('contact') && contactHit && !FEEDBACK.test(bodyNoDialogue)) {
+          warn('W-COMBAT-FEEDBACK-MISSING', '打斗镜写了接触点，却没有任何受力与后果反馈',
+            '每一招都要有反馈：命中→受击方卸力/失衡/滑退；格挡→震颤/偏转/握持收紧；'
+            + '擦过→护住/错位；落空→扑空/制动/让位。只有接触帧没有后果，模型会演成「碰一下各回各位」');
+        }
+
+        // 22j 材质与声音对位（v7.5.2 · 吸收阿泽AI 打斗SKILL 的「材质反馈成对表」）：木/竹写出金属长鸣、
+        // 火花 → 模型照写，声音与材质错配是观众最容易识别失真的一类。只判「木质 + 金属声 + 全段无钢/刃」
+        // 这一确定子集——同时有钢刃时（刀砍木杆）不判错配，避免误报。
+        const WOODMAT = /木杆|竹竿|木棍|竹棍|木柄|竹节|木牌|木箱|木桌|木梁|木质|竹木|木盾|柴/;
+        const METALSOUND = /金属长鸣|钢鸣|金铁|铮鸣|嗡鸣|长鸣|金属颤|金属回响|火星|火花/;
+        const STEELMAT = /钢|铁|刃|剑|刀锋|刀身|枪尖|金属器|甲片|锁链/;
+        if (WOODMAT.test(bodyNoDialogue) && METALSOUND.test(bodyNoDialogue) && !STEELMAT.test(bodyNoDialogue)) {
+          warn('W-COMBAT-MATERIAL-SOUND', '木质/竹木器物接触却写了金属长鸣或火星',
+            '材质反馈必须成对：木碰木写硬木闷响 + 木屑/断茬；竹写脆裂 + 回弹；'
+            + '钢碰木写刃口砍入 + 断裂；金属长鸣与火花只给钢碰钢、钢碰石');
         }
       }
       // tier === '0'：显式声明无打戏 → 九码全免。
@@ -1686,7 +1784,7 @@ function auditBeatClaims(blocks, beats, issues) {
         if (beat.type === '台词' && beat.dialogue) {
           const d = norm2(beat.dialogue);
           if (d && !blockText.includes(d)) {
-            issues.push({ level: 'error', code: 'E-BEAT-LINE-MISSING', msg: `拍「${id}」的台词未逐字进镜：「${beat.dialogue}」`, where: title, hint: '台词铁律一字不差；进镜后按投放面三写（时间线段内 + 镜行尾 + 声音设计）' });
+            issues.push({ level: 'error', code: 'E-BEAT-LINE-MISSING', msg: `拍「${id}」的台词未逐字进镜：「${beat.dialogue}」`, where: title, hint: '台词铁律一字不差；进镜后写进时间轴拍内（`说话人（括注）：{台词}`）；声音设计如再写一份须逐字一致' });
           }
         }
       }
@@ -1758,10 +1856,21 @@ function collectIssues(raw, opts = {}) {
   // v5.37.1：段缝方式是**包级**声明（写在包首），而每条判定发生在镜块内。
   // 此前 checkBlock 看不到它 → 声明了 ②/③/④（硬切 / 空镜 / 技巧转场）的包仍被要求补「段末接戏全景」，误报一片。
   // 这里把包级取值提到模块变量，供镜块内的豁免判定读取；未声明则为 null（行为与改动前一致）。
+  // v7.5.1：压句与配色句的豁免全靠这一段抽取。段不在时三条门**静默空转**——
+  // 既不给豁免、也不告诉人这里没锚。S7 的落点检查也失去基准（check_style 只查镜内首句，
+  // 段都没了它同样无从比）。所以这里必须出声，而不是安静地当没事。
+  PKG_VERBATIM = extractVerbatimAnchor(raw);
   PKG_SEAM_MODE = (raw.match(/【段缝声明】\s*[①②③④1-4]/) || [''])[0]
     .replace(/[^\u2460-\u2463\d]/g, '') || null;
   const issues = [];
   const summary = [];
+  for (const bad of auditDurParity(lines)) {
+    issues.push({
+      level: 'error', code: 'E-PARAM-DUR-MISMATCH', where: bad.title,
+      msg: `标题 ${bad.head}s 与 duration ${bad.param}s 不一致`,
+      hint: '复制粘贴改标题忘改参数行（或反之）：两处必须同值，逐镜时长以参数行为准',
+    });
+  }
   // v5.37.1：锁①模型档位一次性解析好，逐块传下去 —— 时长门禁的数字来源必须全包一致。
   const model = resolveModel(raw, opts.model);
 
@@ -1780,6 +1889,14 @@ function collectIssues(raw, opts = {}) {
     }
   }
 
+  // 只在**连风格锚段都没有**时报。九段锚（「〇 三锁声明与风格锚（九段）」）是合法体例，
+  // 它本来就没有独立压句段——对它报等于把体例差异当成缺件（实测 4 个黄金样例各多 1 warning）。
+  if (blocks.length > 0 && PKG_VERBATIM.length === 0 && !hasAnchorSection(raw)) {
+    issues.push({ level: 'warn', code: 'W-NO-PRESS-ANCHOR', where: '包首',
+      msg: '包内既没有「〇 风格锚压句」段，也没有「〇 …风格锚」段',
+      hint: '压句豁免（slop / 复述 / 抽象表述）与逐镜落点检查都从这段取值：缺了等于三道门空转。'
+          + '按 references/风格锚_<style_id>.md §2.2 逐字抄进来，段头写「〇 风格锚压句」。' });
+  }
   for (const b of blocks) {
     summary.push(checkBlock(b, surfaceArg, issues, model));
   }
@@ -1929,6 +2046,7 @@ function main() {
   let raw;
   try {
     raw = readFileSync(file, 'utf8');
+    PKG_VERBATIM = extractVerbatimAnchor(raw);
   } catch (e) {
     console.error(`E-INPUT: 无法读取 ${file} —— ${e.message}`);
     process.exit(2);

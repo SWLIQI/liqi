@@ -49,12 +49,18 @@ const ARCHIVE_DOCS = new Set(['liqi全景梳理.md']);
 const TARGET_SCRIPTS = [
   'check_prompt.mjs', 'check_prompt_h3.mjs', 'check_style.mjs',
   'audit_project.py', 'audit_literal.py', 'audit_risk.py', 'audit_contract.py', 'audit_all.py',
+  // v7.2.0 登记：模型可执行性审计八码（W-MU-*），码表在 references/专项_模型可执行性审计.md
+  'audit_utility.py',
   // v5.53.0 补登记：渲染域两脚本此前不在对照名单——W-RENDER 六码从 v5.51.0 起全库无人核对（漏网），
   // 码表登记在 工作流_交付三步.md 渲染后机检段
   'audit_render.py', 'render_ledger.py',
   // v6.5.0 补登记：连续性锁六码（E-LOCK-*）——不登记就成了「文档码号无实现」假 WARN，
   // 码表登记在 连载记忆与多集一致性.md §2.4
   'audit_continuity_lock.py',
+  // v7.0.2 补登记：两个工具自用码此前不在对照名单，码表收进来后成了「文档码号无实现」假 WARN。
+  // 它们确实会打到终端（E-USAGE 参数不认识 / W-INPUT 副本没有该版本条目），用户会拿码来查表，
+  // 所以正确做法是把脚本纳入对照，而不是把码改掉名让用户查不到。
+  'check_refs_reachable.py', 'sync_copy_changelog.py',
 ];
 
 function read(p) { return readFileSync(p, 'utf-8'); }
@@ -730,7 +736,7 @@ function checkCounts(root) {
   const sAll = existsSync(scriptDir) ? readdirSync(scriptDir).filter((f) => /\.(mjs|py|sh)$/.test(f)) : [];
   const nMjs = sAll.filter((f) => f.endsWith('.mjs')).length;
   const nPy = sAll.filter((f) => f.endsWith('.py')).length;
-  const refsTotal = refMd.length + 2; // 顶层 md 数 + seed.json + model-limits.json
+  const refsTotal = readdirSync(refsDir).filter((f) => f.endsWith('.md') || f.endsWith('.json')).length;
   const DECL = [
     ['README.md', join(root, 'README.md'), [
       ['references 文件数', /references\/\s*(\d+)\s*份文件/, refsTotal],

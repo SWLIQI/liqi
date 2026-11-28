@@ -1,0 +1,28 @@
+{
+  "schema": "liqi.handoff.v1",
+  "task_id": "夜巡_EP01",
+  "surface": { "model": "2.0", "ratio": "16:9", "track": "国内面" },
+  "handoff": {
+    "skeleton_from": { "skill": "liqi-video-forge", "shots": 2 },
+    "diagnosis_from": { "skill": "cinematic-video-prompt-engineer", "available": true },
+    "checklist_from": { "skill": "ai-shortfilm-prompts", "available": true }
+  },
+  "shots": [
+    {
+      "shot_id": "S01P01",
+      "duration": 5,
+      "skeleton": "楼道空镜：全景平视固定，实用光源只剩尽头那盏白炽灯，暗部压到旧木暗褐。",
+      "assets": ["CHR-1"],
+      "diagnosis": "机位高度偏低，改为一米五平视并把配电箱推到左三分之一",
+      "hard_items": ["铁皮手电 = 有划痕灯罩", "禁可读文字与字幕"]
+    },
+    {
+      "shot_id": "S01P02",
+      "duration": 8,
+      "skeleton": "陈默上楼：中景转跟拍，脚下台阶反光，光斑压在台阶边缘。",
+      "assets": ["CHR-1"],
+      "diagnosis": "跟拍幅度过大，收窄到半步位移，末帧仍保留楼梯口",
+      "hard_items": ["深蓝制服主色不变", "台阶反光不许写成镜面"]
+    }
+  ]
+}

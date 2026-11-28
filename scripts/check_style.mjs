@@ -282,15 +282,31 @@ export function collectStyleIssues(src, opts = {}) {
     return [...hits];
   };
   if (st) {
+    // v6.20.1（Wave 0）：单字弱标记不再直接判 P0。
+    // 实测反例：`实战_梦中人_场1` 是纪实实拍，服装行写「灰褐粗布短褂围靛蓝围裙」——
+    // 靛蓝在苗银蜡染的 marker_words 里，本门就把一件围裙的颜色判成串轨 P0（4 处命中、
+    // 全是服装/道具正当用色）。颜色词、材质单名（≤2 字）作为「风格身份」证据太弱：
+    // 任何年代戏的蓝布、任何戏的银饰都会误伤。
+    // 新口径：强标记（≥3 字 / 含组合特征）命中 → 仍是 P0；
+    // 只有弱标记 → 降 WARN 并列出命中位置，交人工确认（不静默放过，也不假 P0）。
+    const isWeakMarker = w => [...w].length <= 2;
     for (const [other, ost] of Object.entries(STYLES)) {
       if (other === sid) continue;
       const excl = (st.excludes || []).includes(other) || (ost.excludes || []).includes(sid);
       if (!excl) continue;
       const hits = markerHits(ost.marker_words || []);
-      if (hits.length) {
+      if (!hits.length) continue;
+      const strong = hits.filter(w => !isWeakMarker(w));
+      const tail = '（已排除负面词上下文中的点名）';
+      if (strong.length || hits.length >= 2) {
         E('S5-CROSS-STYLE',
           '串轨：本包是 ' + sid + '，但出现互斥风格 ' + other + '（' + (ost.display_name || '') +
-          '）的特征词：' + hits.join(' / ') + '（已排除负面词上下文中的点名）');
+          '）的特征词：' + hits.join(' / ') + tail);
+      } else {
+        W('S5-CROSS-STYLE',
+          '疑似串轨（弱标记，单个 ≤2 字色彩/材质词）：本包是 ' + sid + '，互斥风格 ' + other +
+          '（' + (ost.display_name || '') + '）的词表命中了：' + hits.join(' / ') + tail +
+          '。若该词只是道具/服装的正当用色（如「靛蓝围裙」）可忽略；若整段质感在向该风格靠，按串轨处理');
       }
     }
   }

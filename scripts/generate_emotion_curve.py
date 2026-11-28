@@ -118,7 +118,12 @@ def setup_cjk_font():
 
 
 def parse_beats(spec):
-    """`名称:分值` 或纯分值，逗号分隔。返回 [(名称, 分值), ...]。"""
+    """`名称:分值` 或纯分值，逗号分隔。返回 [(名称, 分值), ...]。
+
+    v7.1.2：先归一全角逗号/冒号——`load_beats_file` 早就归一，
+    `--beats` 走这条却漏了，中文输入法下会直接 ValueError。
+    """
+    spec = spec.replace('，', ',').replace('：', ':')
     out = []
     for i, seg in enumerate([s.strip() for s in spec.split(",") if s.strip()], 1):
         if ":" in seg or "：" in seg:

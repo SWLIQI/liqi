@@ -1462,7 +1462,14 @@ def audit_scene_openings(pkg_text, registry=None):
     """
     errors, warns = [], []
     if not registry or not os.path.isfile(registry):
-        return errors, ['场景开口一致性：未提供 --registry，本门跳过（跳过不是通过）']
+        # v6.20.1：原来这条手写成「场景开口一致性：未提供 --registry，本门跳过」——
+        # 格式不带 `（缺输入：…）` 标签，报告层就把它归进「未分类 1」，
+        # 于是三份运行基线永远比实测差 1。同一段注释（见 _skip_msg 文档串）早就写明
+        # 「不带类别就会被点名」，这里却漏了。改用 _skip_msg 后未分类归零。
+        return errors, [_skip_msg('未提供 --registry，C3 因此跳过',
+                                  kind=SKIP_INPUT,
+                                  hint='传 --registry <asset-registry.json> 且该场景在 scenes.* 里有 '
+                                       'light_port 即可启用（场景行须写注册表 display_name 全名）')]
     try:
         d = json.load(io.open(registry, encoding='utf-8'))
     except Exception as e:
@@ -1573,7 +1580,7 @@ def audit_asset_discipline(pkg_text, registry=None):
 
     F1 裸 HEX：色值必须带 `#`。裸 hex 在不同工具里会被读成别的数，v4.9.3 曾一次性
        修掉 92 处，做成门防复发。误报控制：只在「旁边有色值语义词」时才判；
-       v6.9.1 再补两道——lookbehind 排除路径分隔符（\C01_ 是资产 id 不是色值，
+       v6.9.1 再补两道——lookbehind 排除路径分隔符（\\C01_ 是资产 id 不是色值，
        16x9_15s_2x0 全 24 包各 16 处误报即此因）、`#` 参数行（不进正文区）整行跳扫。
     F2 版本互锁单向加锁：只给 B 加锁忘了给 A 加锁，等于没加锁——这是串版最高频的漏项。
        需要 --registry；没给就明确报跳过，不报 OK。
@@ -3255,7 +3262,23 @@ def main():
                 skip_kind_n[_kk] += 1
     skip_untagged = total_skip - sum(skip_kind_n.values())
     # 「未查」不算通过：只有 error / warning / 未查 全为 0 才是真·全查全过。
-    exit_code = 1 if total_err else (2 if (total_warn or total_skip) else 0)
+    #
+    # v6.20.1（U07 · 退出码五态）：原来 2 同时表示「只有 warning」和「输入不可读」——
+    # 调用方看到 2 分不清该去补参数、还是接受交付；CI 里也分不清「要人看」和「配置错」。
+    # 拆成五态，且顺序有讲究：
+    #   1 有 error（阻断，必须修）           ← 优先级最高，有 E 时别的都不重要
+    #   4 无 E 但有未查/不适用（没查完）     ← 「未查 ≠ 通过」，所以它比 warning 更靠前
+    #   3 无 E 无未查，但有 warning（可交付，建议处理）
+    #   2 用法错误 / 输入不可读（配置面，见 :3071 / :3089 两处早退）
+    #   0 全查全过
+    if total_err:
+        exit_code = 1
+    elif total_skip or total_na:
+        exit_code = 4
+    elif total_warn:
+        exit_code = 3
+    else:
+        exit_code = 0
 
     if args.json:
         payload = {

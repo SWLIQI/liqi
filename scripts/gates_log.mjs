@@ -50,6 +50,13 @@ const lvOf = (it) => String(it.level || it.lv || '').toLowerCase();
  * @param {string} [r.target] 可选：投放面 / 参数快照
  */
 export function appendGateLog({ tool, file, exit, issues = [], target }) {
+  // v7.5.1：被校验文件在**本 skill 安装目录内**时不写日志。
+  // 安装目录里的记录全是自己跑自己的样例（P0-3「门效数据自证」），且会在用户机器上
+  // 留一堆 .gates.jsonl（实测 8 个 / 656 行，删了又长回来）。真实项目照写；
+  // 要强制写进安装目录（回归取样）设 LIQI_LOG_IN_SKILL=1。
+  try {
+    if (path.resolve(file).startsWith(SKILL_ROOT + path.sep) && !process.env.LIQI_LOG_IN_SKILL) return;
+  } catch (e) { /* 路径解析失败按原逻辑继续 */ }
   try {
     const dir = path.dirname(path.resolve(file));
     const logPath = path.join(dir, '.gates.jsonl');

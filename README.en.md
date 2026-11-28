@@ -6,13 +6,9 @@ Turn a story, a screenplay or a rough storyboard into **production-ready prompts
 straight into an AI video model** — and build the asset, screenplay and acting layers upstream
 instead of patching them afterwards.
 
-Current version **v6.19.9** (tag `v6.19.9`); the five standalone skill packs under `skills/`
-are versioned 0.2.x — see the repository map below.
+Current version **v7.5.3**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.
 
-> **Names**: the GitHub repository is `liqi`, the skill `name` is `liqi-video-forge`, and they are
-> the same thing — **the main pack is the repository root itself, not a subdirectory.** The old
-> Chinese brand name is retired; where `references/` or `CHANGELOG.md` still mention it, read it as
-> `liqi-video-forge`.
+> **Names**: the skill `name` is `liqi-video-forge`. The old Chinese brand name is retired; where historical documents still mention it, read it as `liqi-video-forge`.
 
 ---
 
@@ -20,22 +16,21 @@ are versioned 0.2.x — see the repository map below.
 
 | What you want | Where | Version |
 |---|---|---|
-| **Main pack** (full Step -1 ~ Step 6 pipeline) | repository root, entry [`SKILL.md`](SKILL.md) | v6.19.9 |
+| **Main pack** (full Step -1 ~ Step 6 pipeline) | repository root, entry [`SKILL.md`](SKILL.md) | v7.5.3 |
+| **Seven-role expert crew** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.0 |
 | Character consistency self-check (4-View sheet, face / wardrobe / interlock) | [`skills/liqi-cast/`](skills/liqi-cast/SKILL.md) | 0.2.2 |
 | 50 pre-filled style anchors (hex / camera / break modes) | [`skills/liqi-style/`](skills/liqi-style/SKILL.md) | 0.2.2 |
 | 8×3 scene-type camera skeletons (three hard blocks) | [`skills/liqi-move/`](skills/liqi-move/SKILL.md) | 0.2.1 |
 | Shot list and light (size / FOV / light position / axis / quotas) | [`skills/liqi-lens/`](skills/liqi-lens/SKILL.md) | 0.2.1 |
 | Screenplay gates and dialogue (five gates / seven dimensions / speech-rate scheduling) | [`skills/liqi-script/`](skills/liqi-script/SKILL.md) | 0.2.1 |
-| Index of the five packs | [`skills/README.md`](skills/README.md) | — |
+| Index of the six sub-packs | [`skills/README.md`](skills/README.md) | — |
 | Release history | [`CHANGELOG.md`](CHANGELOG.md) | — |
 
-The packs are self-check tools extracted from the main pack's narrative / asset / audiovisual
-layers. Each carries its own `SKILL.md`, `references`, `scripts` and tests, and works without the
-main pack. Their `SYNCED.json` records hashes of main-pack files, so provenance is verifiable
-inside this repository:
+The main pack, expert crew and five specialization packs are independent skill directories. The crew bundles `base/` bound to main pack v7.5.3; the specialization packs still extract fields from the main pack and can verify provenance with `check_sync.mjs`:
 
 ```bash
-node skills/liqi-cast/scripts/check_sync.mjs .     # the main pack sits at the repo root
+node skills/liqi-cast/scripts/check_sync.mjs .
+node skills/liqi-crew/scripts/check_crew.mjs
 ```
 
 ---
@@ -82,12 +77,11 @@ input layer yields nothing.
 
 ## The preamble locks (lock 0 + three locks, always first)
 
-Before doing any work, lock four things. Missing one means stop and ask — no defaults.
+Before doing any work, lock four things. Infer what you reasonably can, mark assumptions in the first delivery line, and ask only for high-risk items that cannot be inferred. Human review stops are enabled only when the user asks for step-by-step approval.
 
-0. **Lock 0 · Track (〇 赛道分流)** — ① domestic episodic / ② overseas episodic / ③ explainer-narration / ④ other.
+0. **Lock 0 · Track (〇 赛道分流)** — ① domestic episodic / ② overseas episodic / ③ explainer-narration / ④ other; default to ① and declare it when unspecified.
    This decides *how this kind of content is written*: speech-rate convention, VO budget, asset doctrine, subtitle
    requirements. It is **orthogonal** to the delivery surface; full rules in `references/赛道分流.md`.
-   Option ① is the most common, but it is **not** a default — you still have to ask.
 1. **Model target** — Seedance 2.0 / Seedance 2.5 / MiniMax H3 (incl. H3 Max)
 2. **Aspect ratio** — **six values** 16:9 / 9:16 / 21:9 / 4:3 / 3:4 / 1:1 (the last three only when explicitly requested; **H3 keeps four** 16:9 / 9:16 / 21:9 / 1:1). Single source of truth: `ratio_whitelist` in `references/model-limits.json`
 3. **Delivery surface + style track + delivery form**
@@ -100,13 +94,11 @@ surface. The authoritative comparison is the **"Delivery Surface Parameter Table
 ## Quick start
 
 1. **The main pack is the repository root.** Put the root directory into your skills directory and
-   rename it to match the frontmatter `name` — `liqi-video-forge` (kebab-case since v5.47.0). If you
-   only want one layer's self-check, take a single `skills/liqi-<pack>/` directory instead; the main
-   pack is not required.
+   rename it to match the frontmatter `name` — `liqi-video-forge`. Install `liqi-crew` separately if you need the expert team.
 2. Copy the registry seed: `references/style-registry.seed.json` → project-level `style-registry.json`.
-3. Give it a story or screenplay and state the locks.
+3. Give it a story or screenplay. Infer reasonable defaults and declare assumptions; ask only when a high-risk choice cannot be inferred.
 4. Follow Step -1 → Step 6. Use the Load Map in `SKILL.md` to see which reference file to load
-   at each step — **load one or two, never all 75.**
+   at each step — **load one or two, never the whole library.**
 
 ### Mandatory checks before delivery
 
@@ -130,16 +122,25 @@ python scripts/audit_literal.py <pkg.md>
 # 5. Content-risk pre-check (when delivering to CN platforms)
 python scripts/audit_risk.py <pkg.md>
 
+# model-executability audit (before trimming / before delivery)
+python scripts/audit_utility.py <pkg.md> --detail
+
 # 6. When you have a screenplay or an asset library
 python scripts/audit_project.py <pkg.md> --script <script.txt> --assets <assets-dir>
 
 # Self-tests (run after touching scripts/)
-node scripts/selftest_check_prompt.mjs    # 144 break-through cases
+node scripts/selftest_check_prompt.mjs    # 155 break-through cases
 node scripts/selftest_check_style.mjs     # 10 break-through cases (incl. negative-word self-consistency)
 
 # Any time during a project: which gate fires most often
 node scripts/gates_stats.mjs <dir>
 ```
+
+### Entry-point verification status (v7.5.3)
+
+`bash scripts/run_all_checks.sh --full` was executed in Git Bash: **35/35 steps passed and 3/3 official samples matched baseline** in package mode. `run_all_checks.ps1` was syntax-checked and its 35-step table passed parity with the bash entry; the full PowerShell run was not executed in this environment.
+
+Package mode uses `LIQI_PACKAGE_CHECK=1` so the test does not read or modify installed copies. External copy sync remains unchecked, and unchecked is not pass.
 
 **Any ERROR blocks delivery.**
 
@@ -174,28 +175,29 @@ Optional external skills (**everything works without them**): MiniMax `h3-prompt
 ## Repository layout
 
 ```
-SKILL.md                 main pipeline (Step -1 ~ Step 6) — entry layer (param table moved to references/ in v6.0.0)
-references/              115 files (113 md at top level + style-registry.seed.json + model-limits.json)
+SKILL.md                 main pipeline (Step -1 ~ Step 6) — entry layer
+references/              136 files (132 md at top level + 4 JSON; plus 16 under external/)
                          ├ 50 ready style anchors + 1 anchor template
-                         ├ 工作流_写镜细则.md (v5.48.0: sole authority for Step 1/2/2.5/3) + 工作流_交付三步.md (v5.46.0: Step 4/5/6) — SKILL.md keeps quick layers
+                         ├ workflow references for writing and delivery
                          ├ six layer rule files (asset / spatial / audiovisual / acting / QC / narrative)
                          ├ three surface adaptations (MiniMaxH3 / Seedance2.5 / Seedream5)
                          ├ external/ 16 third-party reference files (MIT / MIT-0 / Apache-2.0 / MIT+attribution)
-                         └ 术语对照表_glossary.md — CN↔EN glossary, the entry point for English users
-scripts/                 51 checkers and tools (14 Node + 36 Python + 1 shell)
-examples/                golden sample (a complete package + beat list)
+                         └ 术语对照表_glossary.md — CN↔EN glossary
+scripts/                 69 checkers and tools (14 Node + 54 Python + 1 bash; plus 1 PowerShell entry point)
+fixtures/                G3/G4 positive/negative packs and manifest; bad packs must fail on the expected code
+release/                 releases.json release ledger + matrix.json model-face matrix
+docs/changelog/          9 archive shards; CHANGELOG.md keeps recent versions and the archive index
+examples/                5 sample sets, 31 files; covers Seedance 2.0 / 2.5 and H3
 docs/                    sample-emotion-curve.png
-skills/                  5 standalone packs: liqi-cast 0.2.2 / liqi-style 0.2.2 / liqi-move 0.2.1 / liqi-lens 0.2.1 / liqi-script 0.2.1
-                         └ index and usage in skills/README.md; each pack ships its own selftest and check_sync
-LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / requirements.txt / .gitignore
+skills/                  independent expert crew and five specialization packs
+                         ├ liqi-crew/ v1.6.0 (bundles base/ v7.5.3)
+                         └ liqi-cast / liqi-style / liqi-move / liqi-lens / liqi-script
+LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / requirements.txt
 ```
 
-There is no `liqi-video-forge/` wrapper directory above the tree above — **the root of this
-repository is the main pack.** Looking for the main pack means `SKILL.md`; looking for a layer
-pack means `skills/`.
+The root is the standalone `liqi-video-forge` pack. `skills/liqi-crew/` is the independent expert crew; the main pack does not contain the team orchestrator, role definitions or avatars.
 
-The repository carries Markdown sources only. Convert to docx / PDF on demand when you need to
-hand something to a non-technical collaborator.
+The repository is primarily Markdown source, with covers and avatars stored as original assets. Convert to docx / PDF on demand when you need to hand something to a non-technical collaborator.
 
 ---
 
@@ -235,7 +237,7 @@ Three-way consistency is guarded by the registry cases in `selftest_check_prompt
 (equal sets / anchor file exists / CN+EN style sentences present / excludes bidirectional /
 `风格锚_` filename prefix). **Run the self-tests before opening a PR.**
 
-6 style tracks, 57 style ids, **50 with a ready style anchor (88%)** — C32 expansion 26→50 completed in v6.11.0 (N19 closed):
+6 style tracks, 57 style ids, **50 with a ready style anchor (88%)** — C32 expansion 26→51 completed in v6.11.0 (N19 closed):
 
 | Name | id | Track | Note |
 |---|---|---|---|

@@ -52,7 +52,14 @@ def _detect_origin(file):
 def append_gate_log(tool, file, exit_code, issues, target=None):
     """issues 元素需含 code；level 可选（'error'/'warn'/'ERROR'/'WARN'）。"""
     try:
-        log_path = os.path.join(os.path.dirname(os.path.abspath(file)), '.gates.jsonl')
+        f_abs = os.path.abspath(file)
+        # v7.5.1：被校验文件在**本 skill 安装目录内**时不写日志。
+        # 原因不是洁癖：安装目录里的记录全是自己跑自己的样例，属 P0-3 说的「门效数据自证」；
+        # 而且会在用户机器上留一堆 .gates.jsonl（实测 8 个 / 656 行，删了又长回来）。
+        # 真实项目（安装目录之外）照写；要强制写进安装目录（做回归取样）设 LIQI_LOG_IN_SKILL=1。
+        if f_abs.startswith(_SKILL_ROOT + os.sep) and not os.environ.get('LIQI_LOG_IN_SKILL'):
+            return
+        log_path = os.path.join(os.path.dirname(f_abs), '.gates.jsonl')
         codes = {}
         for it in issues or []:
             c = it.get('code', 'UNKNOWN')

@@ -16,7 +16,7 @@ liqi 有六个校验器，但 opt-in 参数一大堆（--registry / --ledger / -
 用法：
   python scripts/audit_all.py <提示词包.md> [--surface cn|intl|h3] [--strict] [--full]
                               [--skip prompt,style]
-                              [--model 2.5] [--official] [--config liqi.json|auto]
+                              [--model 2.5] [--official] [--config liqi.json|auto] [--no-log]
 
   --config（v5.37.5）：一份 liqi.json 把 surface / model / skip / official 与全部输入路径
   收进版本库。传 auto = 取包同目录的 liqi.json（找不到报错，不静默跳过）。
@@ -27,6 +27,12 @@ liqi 有六个校验器，但 opt-in 参数一大堆（--registry / --ledger / -
 「未查」不计入通过——与 Z 门 / G7 / N2 / CT / --auto 同一条口径。
 注意：默认（不加 --strict）下「行内未查」不改退出码，但会在结论前单列一行
 「行内未查 N 条 —— 未查 ≠ 通过，别当全绿交付」，因为那几门根本没跑。
+
+【样例类型】（v6.20.1 · U08）：样例包可以在包头写 `【样例类型】格式基准` / `项目快照`，
+声明「这个包本来就是拿来演示 X 的，不是交付包」。按类型，相关门改判**不适用**并写明理由
+（不是判过）：格式基准 → check_style / audit_contract；项目快照 → 同上（风格注册表随项目、
+剧本未授权随包）。不写标记 = 完整交付包 = 最严口径，一个门都不豁免。
+**这是「按类型不适用」，不是「按文件白名单豁免」**——前者依据包的性质，后者依据人的记性。
 """
 from __future__ import print_function
 
@@ -137,6 +143,13 @@ def parse_project(rc, out):
         return state, s + tail
     if '全部通过' in out:
         return 'ok', '0 error / 0 warning' + tail
+    # 退出码口径要跟 audit_project.py 的五态对上（v6.20.1 · U07）：
+    # 3 = 只有 warning、4 = 有未查/不适用。只有「输出读不出结果行」时才回退到退出码，
+    # 而回退时把 3/4 判成 fail 会让「可交付」被报成阻断——所以这里先按码分档，再兜底。
+    if rc == 3:
+        return 'warn', '未解析到结果行（rc=3，只有 warning 无阻断）%s' % tail
+    if rc == 4:
+        return 'skip', '未解析到结果行（rc=4，有未查/不适用）%s' % tail
     return ('fail' if rc else 'ok'), '未解析到结果行（rc=%d）%s' % (rc, tail)
 
 
@@ -159,6 +172,61 @@ def parse_contract(rc, out):
     return ('fail' if rc else 'ok'), '未解析到结果行（rc=%d）' % rc
 
 
+# ── 样例类型（v6.20.1 · U08）──────────────────────────────────────────────
+# 6.20.0 的教训两头都吃过：
+#   · 把「1 error」写进基线（A2 那行 `1 6`）→ 缺陷被固化成契约，修好反而报漂移；
+#   · 反过来把「文档里自述设计如此」的红全算缺陷 → E01S02 / 圆桌永远红，红了十几个版本后
+#     所有人都学会忽略红色（**狼来了的红，比没有门更危险**）。
+# 正确的第三档是「不适用」：由**包的性质**决定，而不是由某张白名单决定。
+# 包自己声明类型（包头一行），门按类型改判不适用并写明理由；不声明 = 完整交付包 = 最严。
+NA_BY_TYPE = {
+    '格式基准': {
+        'check_style': '本样例是格式基准：只演示节拍认领 / 两写口径 / 参数行 / 四层混音的格式，'
+                       '不声明 style_id、无资产层与场景空间层——风格门禁对它不成立（S1 属预期）',
+        'audit_contract': '交付契约 CT1~CT8 查的是「交付完整性」，格式基准只交格式（无风格声明 / '
+                          '无资产层 / 无场景空间层），契约门对它不成立',
+    },
+    '项目快照': {
+        'check_style': '项目快照用的是项目自建风格 id，注册表随项目而非随包（本快照未随包 liqi.json）'
+                       '——风格门禁改由项目侧 liqi.json 的 style_registry 生效',
+        'audit_contract': '快照未随包剧本 / beats（未获授权分发），交付契约的「产物完整性」对它不成立',
+    },
+}
+
+
+def sample_type(pkg):
+    """读包头 60 行里的 `【样例类型】xxx`。读不到返回 None（= 完整交付包，最严口径）。"""
+    try:
+        with open(pkg, encoding='utf-8', errors='replace') as f:
+            head = ''.join(f.readline() for _ in range(60))
+    except OSError:
+        return None
+    m = re.search(r'【样例类型】\s*([^｜|\n]+)', head)
+    return m.group(1).strip() if m else None
+
+
+def apply_sample_type(results, stype):
+    """按类型把相关门从 fail/warn/skip 改判 na（不适用），并写明理由。
+    已通过的门不动——查过了且过了，比「不适用」更硬。"""
+    notes = NA_BY_TYPE.get(stype) or {}
+    if not notes:
+        return results, 0
+    n = 0
+    out = []
+    for name, st, sm, body in results:
+        hit = None
+        for prefix, reason in notes.items():
+            if name.startswith(prefix):
+                hit = (prefix, reason)
+                break
+        if hit and st in ('fail', 'warn', 'skip'):
+            out.append((name, 'na', '不适用（按样例类型「%s」）：%s' % (stype, hit[1]), body))
+            n += 1
+        else:
+            out.append((name, st, sm, body))
+    return out, n
+
+
 def main():
     argv = sys.argv[1:]
     if not argv or argv[0] in ('-h', '--help'):
@@ -178,6 +246,9 @@ def main():
     surface = None          # None = 命令行没给；不能预置 'cn'，否则会挡住 liqi.json
     strict = ('--strict' in argv)
     full = ('--full' in argv)
+    # v7.5.1：交付跑总控时透传 --no-log——日志是 gates_stats 的原料，
+    # 交付场景不需要，而它会把 .gates.jsonl 写到包同目录（默认还写安装目录）。
+    nolog = ('--no-log' in argv)
     skip = set()
     model = None
     cfg_arg = None
@@ -275,6 +346,7 @@ def main():
     def show(name, st, out):
         icon = {'ok': _c('✅', GRN), 'warn': _c('⚠️ ', YEL),
                 'fail': _c('❌', RED), 'skip': _c('⏭ ', DIM),
+                'na': _c('〇 ', DIM),
                 'wrong-script': _c('↪', YEL)}.get(st, '?')
         print('\n%s %s' % (icon, name))
         body = out.strip().split('\n')
@@ -291,6 +363,8 @@ def main():
         else:
             cp = os.path.join(HERE, 'check_prompt.mjs')
             cmd = [node, cp, pkg, '--surface', 'intl' if surface == 'intl' else 'cn']
+            if nolog:
+                cmd += ['--no-log']
             if beats:
                 cmd += ['--beats', beats]
             # v5.37.5：official 可以来自 liqi.json（"official": true）。
@@ -310,10 +384,10 @@ def main():
 
     # ── 3. audit_literal / audit_risk ─────────────────────────────────────
     if 'literal' not in skip:
-        rc, out = run([py, os.path.join(HERE, 'audit_literal.py'), pkg])
+        rc, out = run([py, os.path.join(HERE, 'audit_literal.py'), pkg] + (['--no-log'] if nolog else []))
         add('audit_literal（画面表述）', rc, out, parse_literal)
     if 'risk' not in skip and surface in ('cn', 'intl'):
-        rc, out = run([py, os.path.join(HERE, 'audit_risk.py'), pkg])
+        rc, out = run([py, os.path.join(HERE, 'audit_risk.py'), pkg] + (['--no-log'] if nolog else []))
         add('audit_risk（过审预检）', rc, out, parse_risk)
     elif 'risk' not in skip:
         # h3 面不跑 risk，但必须留痕——不写就等于这门「不存在」，总账看不出少跑一门
@@ -325,6 +399,8 @@ def main():
         # 用 --auto 而不是逐个透传参数：让「怎么发现」只有一处实现，
         # 也能顺带拿到《门禁覆盖矩阵》（总账里的「门覆盖 n/m」就来自它）。
         cmd = [py, os.path.join(HERE, 'audit_project.py'), pkg, '--auto']
+        if nolog:
+            cmd += ['--no-log']
         if model:
             cmd += ['--model', model]
         # 同一份 liqi.json 传给下游：两个脚本各读自己要的键，不各写一份配置。
@@ -337,19 +413,22 @@ def main():
     # ── 5. check_style（只有声明了 style_id 才有意义） ─────────────────────
     if 'style' not in skip and node:
         scmd = [node, os.path.join(HERE, 'check_style.mjs'), pkg]
+        if nolog:
+            scmd += ['--no-log']
         if cfg.get('style_registry'):
             scmd += ['--registry', cfg['style_registry']]
             cfg_notes.append('[config] check_style --registry = %s（项目自建风格，v6.4.1）' % cfg['style_registry'])
         rc, out = run(scmd)
         add('check_style（风格门禁）', rc, out, parse_style)
-        add('check_style（风格门禁）', rc, out, parse_style)
 
     # ── 6. audit_contract（阶段产物完整性） ───────────────────────────────
     if 'contract' not in skip:
-        rc, out = run([py, os.path.join(HERE, 'audit_contract.py'), pkg])
+        rc, out = run([py, os.path.join(HERE, 'audit_contract.py'), pkg] + (['--no-log'] if nolog else []))
         add('audit_contract（交付契约 CT1~CT8）', rc, out, parse_contract)
 
     # ── 明细 ──────────────────────────────────────────────────────────────
+    stype = sample_type(pkg)
+    results, n_na = apply_sample_type(results, stype)
     for name, st, _sm, out in results:
         show(name, st, out)
 
@@ -357,8 +436,8 @@ def main():
     print('=' * 78)
     print('门禁总账')
     print('=' * 78)
-    order = {'fail': 0, 'wrong-script': 1, 'warn': 2, 'skip': 3, 'ok': 4}
-    icon = {'ok': '✅', 'warn': '⚠️ ', 'fail': '❌', 'skip': '⏭ ', 'wrong-script': '↪'}
+    order = {'fail': 0, 'wrong-script': 1, 'warn': 2, 'skip': 3, 'na': 4, 'ok': 5}
+    icon = {'ok': '✅', 'warn': '⚠️ ', 'fail': '❌', 'skip': '⏭ ', 'wrong-script': '↪', 'na': '〇 '}
     n_bad = n_warn = n_skip = 0
     for name, st, sm, _out in sorted(results, key=lambda r: order.get(r[1], 9)):
         print('  %s %s %s' % (icon[st], _pad(name, 34), sm))
@@ -379,8 +458,9 @@ def main():
     # v5.37.7：这个数说的是「**门**没跑」（--skip / 未声明 style_id），
     # 与 audit_project 那一行里的「12 未查」**不是一个单位**——那 12 是门内部的判据条数。
     # 不区分的话用户会拿 1 和 12 对比，然后以为总账算错了。
-    print('  跑过 %d 门｜阻断 %d｜待人工 %d｜门级未查 %d'
-          % (len(results), n_bad, n_warn, n_skip))
+    print('  跑过 %d 门｜阻断 %d｜待人工 %d｜门级未查 %d%s'
+          % (len(results), n_bad, n_warn, n_skip,
+             ('｜按样例类型不适用 %d' % n_na) if n_na else ''))
     # v5.37.10：把「行内未查」搬进总账末段。
     # 结论行是交付前最后一句人话，只写「无阻断项」会被读成「可以交付」——
     # 而 audit_project 那一行可能还挂着 11 条没跑的门：它在**自己的退出码**里算未通过，
@@ -412,7 +492,9 @@ def main():
             _why.append('%d 条行内未查' % n_inner)
         print(_c('  结论：--strict 下 %s 均视为失败' % ' + '.join(_why), RED))
         return 1
-    print(_c('  结论：无阻断项', GRN) + ('（仍有 %d 项待人工确认）' % n_warn if n_warn else ''))
+    print(_c('  结论：无阻断项', GRN)
+          + ('（仍有 %d 项待人工确认）' % n_warn if n_warn else '')
+          + ('（%d 门按样例类型「%s」不适用——**不适用 ≠ 通过**）' % (n_na, stype) if n_na else ''))
     return 0
 
 

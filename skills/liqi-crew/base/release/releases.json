@@ -1,0 +1,138 @@
+{
+  "schema": "liqi.release.v1",
+  "_note": "发布四要件台账。每发一版追加一条（首条=最新，版本号递减）。四字段不许空着：空着等于没跑过，不是没问题。baseline/fixtures/matrix 里写实测值，不写「应该没问题」。",
+  "releases": [
+    {
+      "version": "7.5.3",
+      "date": "2026-11-28",
+      "gate": "独立主包发行维护（不含专家团）",
+      "baseline": "LIQI_PACKAGE_CHECK=1 bash scripts/run_all_checks.sh --full：35/35 全过；样例 3/3 同基线；check_skill 0E/0W；check_refs 136/136；check_rule_table 216/216；check_release 0E/0W",
+      "fixtures": "规则脚本未改判据；保留 7.5.2 的 155 组 check_prompt 与 6 例 / 10 断言 fixtures，最终以解压副本复验为准",
+      "matrix": "release/matrix.json 规则面基线未改；最终以 matrix_gate --verify 与 --full 样例回归为准",
+      "_fix": "主包移除 crew/agents/avatars/插件元数据；合并市场运行核心与完整维护资产；修两份外部资料断链；check_skill 改实际 JSON 计数；测试入口识别通过措辞并新增 --package 包体模式；修 --full 的 EX_FAIL 计数并保留样例 decisions.jsonl"
+    },
+    {
+      "version": "7.5.2",
+      "date": "2026-11-26",
+      "gate": "规则批次 6（打斗因果层并入）",
+      "baseline": "run_all_checks.ps1 --full 34/35 + 1 受限（[10/35] audit_render 缺 ffmpeg，环境限制未计入通过）；样例 3/3 同基线；check_skill 见下；check_copies 0E/0W；check_rule_table 216 对 216",
+      "fixtures": "selftest_check_prompt 155 例 / 0 败（新增 4 例：只写命中不写后果、有反馈不报、木杆金属长鸣、刀砍木杆不误报）；check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green；实战包 EP07 0E/19W、EP01 0E/9W，与 7.5.1 同基线（新码零误报）",
+      "_fix": "专项_打斗编排.md 新增 §十六（七环动作链/六类反馈/强度四层/落地重量/材质成对 10 材质/衣发三力/声音六层/多人路线）与 §十七（时间标注三态/拆解顺序/返修优先级）；新增 W-COMBAT-FEEDBACK-MISSING 与 W-COMBAT-MATERIAL-SOUND（均 W 级、只判确定子集）；修 CONTACT 正则 /g lastIndex 漏判；总表 214→216 码（语义 179）"
+    },
+    {
+      "version": "7.5.1",
+      "date": "2026-11-26",
+      "gate": "规则批次 5（S7 回植 + 日志止血）",
+      "baseline": "run_all_checks.ps1 --full 35/35；样例 3/3 同基线；check_skill 0E/0W；check_copies 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "新增 W-NO-PRESS-ANCHOR（压句段缺席即报，selftest 148→151）；压句段终止判据放宽；安装目录内不写 .gates.jsonl（删 15 文件/1491 行后不复现）；交付命令模板与 audit_all 补 --no-log"
+    },
+    {
+      "version": "7.5.0",
+      "date": "2026-11-26",
+      "gate": "规则批次 4（压句/配色句逐字豁免）",
+      "baseline": "run_all_checks.ps1 --full 35/35；样例 3/3 同基线；check_skill 0E/0W；check_copies 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "slop 与复述三门对「锚文件强制逐字复用」的压句/配色句作豁免；EP01 0E16W→0E9W、audit_literal 14→0、audit_utility 3→0"
+    },
+    {
+      "version": "7.4.0",
+      "date": "2026-11-26",
+      "gate": "规则批次 3（台词一写）",
+      "baseline": "run_all_checks.ps1 --full 35/35；样例 3/3 同基线；check_skill 0E/0W；check_copies 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "E-DIALOGUE-* 改为「声音设计无台词即一写、两处都写才逐字对账」；三写/两写口径废止；文档 §六 改对照表；样例 selftest_check_prompt 148 组不漂"
+    },
+    {
+      "version": "7.3.0",
+      "date": "2026-11-26",
+      "gate": "规则批次 2（同机位连拍合并）",
+      "baseline": "run_all_checks.ps1 --full 35/35；样例 3/3 同基线；check_skill 0E/0W；check_copies 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "新增 W-MU-KIT-SPLIT（audit_utility 第十条断言）：相邻两拍景别/机位/运镜/镜头全同且时间首尾相接＝同一镜头，应合并；总表 212→213 码"
+    },
+    {
+      "version": "7.2.0",
+      "date": "2026-11-26",
+      "gate": "规则批次 1（模型可执行性审计）",
+      "baseline": "run_all_checks.ps1 --full 35/35；样例 3/3 同基线（A2 0E/6W、梦中人 0E/6W、E01S02 0E/5W）；check_skill 0E/0W；check_copies 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "新增 audit_utility.py + 专项_模型可执行性审计.md（W-MU-* 八码，总表 204→212）；台词三写废止改按面两写（SKILL Step3 §10 + 门清单⑦）；门禁 34→35 步（ps1/sh 同步加一步）；TARGET_SCRIPTS 登记 audit_utility.py"
+    },
+    {
+      "version": "7.1.3",
+      "date": "2026-11-26",
+      "gate": "修复批次 4（文档口径）",
+      "baseline": "run_all_checks.ps1 --full 34/34；样例 3/3 同基线；check_skill 0E/0W；check_copies 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "README 写明 .sh 未实测 + parity 覆盖/不覆盖边界；修「二十五套自测」过期口径为 34 步；英文 README 同步口径"
+    },
+    {
+      "version": "7.1.2",
+      "date": "2026-11-26",
+      "gate": "修复批次 3",
+      "baseline": "run_all_checks.ps1 --full 34/34（新增依赖型与门负向自证 52 组）；样例 3/3 同基线；check_skill 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "修 extract_script_docx 缺 document.xml 时 KeyError 裸奔；修 generate_emotion_curve --beats 不吃全角逗号；新增 selftest_dependent 52 组（含 check_skill 注入必红、死码统计器坏行计数）；门禁 33→34"
+    },
+    {
+      "version": "7.1.1",
+      "date": "2026-11-26",
+      "gate": "修复批次 2",
+      "baseline": "run_all_checks.ps1 --full 33/33（新增解析器自证 60 组）；样例 3/3 同基线；check_skill 0E/0W（3 项不适用）",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green",
+      "_fix": "修 build_board_lite 段内混写丢镜 + 图号列认不出 + 表头误判吞行；h3pkg 参数区丢失；dedupe_style 注册表静默退种子；新增 selftest_helpers 60 组；门禁 32→33"
+    },
+    {
+      "version": "7.1.0",
+      "date": "2026-11-26",
+      "gate": "修复批次 1",
+      "baseline": "run_all_checks.ps1 --full 32/32（新增同步链自证 19 组）；样例 3/3 同基线未动；check_skill 0E/0W（3 项不适用）",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR；selftest_fixtures 11/0 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green，--verify 0 败",
+      "_fix": "修复 sync_copies 盲目覆盖副本 CHANGELOG 抹掉自有版本线条目（新查出）；新增 selftest_sync_chain 19 组；门禁 31→32 步"
+    },
+    {
+      "version": "7.0.2",
+      "date": "2026-11-26",
+      "gate": "深检补口",
+      "baseline": "run_all_checks.ps1 --full 31/31；样例 3/3 同基线未动；check_skill 0E/0W（另 3 项不适用）",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR；selftest_fixtures 11/0 未动",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green，--verify 0 败",
+      "_deepcheck": "规则总表 163→204 码（补 41 个从未登记的语义码）；selftest_rule_table 7→10；风格路由表 U+FFFD 清零；check_skill 对照名单补 2 脚本"
+    },
+    {
+      "version": "7.0.1",
+      "date": "2026-11-26",
+      "gate": "G4 补口",
+      "baseline": "run_all_checks.ps1 --full 31/31；样例 3/3 同基线（A2 0E/6W ｜ E01S02 0E/5W ｜ 梦中人 0E/6W）+ 圆桌 0E/12W 全部未动；新增 H3 样例单跑 check_prompt_h3 0E/0W、check_style 0E/0W/3 INFO、audit_literal 未检出、audit_risk 风险分 0；check_skill 0E/0W（3 项不适用）",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR；selftest_fixtures 11/0；handoff 11/0 未动",
+      "matrix": "release/matrix.json：5 例 × 4 门 / 3 面（2.0 ×1、2.5 ×3、H3 ×1 全 green；no-sample 归零）；matrix_gate --verify 0 败；selftest_matrix 8/0；分流=check_prompt 仅 2.0/2.5 面、check_prompt_h3 仅 H3 面，两条 n/a 均带理由"
+    },
+    {
+      "version": "7.0.0",
+      "date": "2026-11-25",
+      "gate": "G4",
+      "baseline": "run_all_checks.ps1 --full：31/31 全过（本机 audit_render 10 组全跑，无受限步）；样例 3/3 同基线（A2 0E/6W ｜ E01S02 0E/5W ｜ 梦中人 0E/6W）+ 圆桌 0E/12W、四份总账阻断 0（E01S02 / 圆桌各按类型不适用 2 门）；check_skill 0E/0W（另 3 项不适用）；check_refs_reachable 126/126 可达；check_rule_table 0E；scan_conflicts 0E/0W",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR；selftest_fixtures 11 通过 / 0 败；新增 handoff 正例 2 份（ok / degraded），selftest_handoff 11 通过 / 0 败",
+      "matrix": "release/matrix.json：4 例 × 4 门 / 3 面（2.0 ×1 包、2.5 ×3 包、H3 0 包→ no-sample + 覆盖来源 selftest_check_prompt_h3.mjs）；matrix_gate --verify 0 败；selftest_matrix 8 通过 / 0 败；错面误红反证：check_prompt_h3 在 2.5 面 exit 1（门不属于这个面，非包挂）"
+    },
+    {
+      "version": "6.25.0",
+      "date": "2026-11-25",
+      "gate": "G3",
+      "baseline": "run_all_checks.ps1 --full：24/25 通过 + 1 受限（缺 ffmpeg）；样例 3/3 同基线（A2 6W / E01S02 5W / 梦中人 6W / 圆桌 12W）",
+      "fixtures": "check_fixtures 6 例 / 10 断言 / 0 ERROR；selftest_fixtures 11 通过 / 0 败",
+      "matrix": "未建（G4 才要求三面矩阵；本版只跑四样例 × 国内面）"
+    }
+  ]
+}

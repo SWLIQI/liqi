@@ -136,6 +136,9 @@ def map_head(cells):
     """表头行 → {标准字段: 列索引}；返回 None 表示不像表头，退回按位置取。
     按「标准字段 × 别名优先级」扫描（而非按列顺序），保证"出图"优先于"类型"命中 view。"""
     norm = [re.sub(r"[\s*`_@]", "", c).lower() for c in cells]
+    # 表头常写成 `@图片1` / `@图片2`（编号随包而变），而别名只写了占位符 `@图片n`；
+    # 归一化后再做一次「去尾数」比对，否则列序里带编号的图号列永远认不出来（v7.1.1）。
+    norm_nod = [re.sub(r"(\d+|n)$", "", x) for x in norm]
     idx = {}
     for std, aliases in HEAD_ALIAS.items():
         for a in aliases:
@@ -143,7 +146,13 @@ def map_head(cells):
             if an in norm:
                 idx[std] = norm.index(an)
                 break
-    return idx or None
+            an_nod = re.sub(r"(\d+|n)$", "", an)
+            if an_nod != an and an_nod in norm_nod:
+                idx[std] = norm_nod.index(an_nod)
+                break
+    # 至少命中 2 个标准字段才算表头：只命中 1 个（尤其「去尾数」宽松比对命中图号列）
+    # 会把数据行误当表头整行吞掉（v7.1.1 自测撞出）
+    return idx if len(idx) >= 2 else None
 
 
 def clean_code(s: str) -> str:
@@ -362,7 +371,13 @@ def parse_md(md_text: str) -> dict:
                 continue
 
         if seg is not None:
-            fmt = TS_RE.match(s)
+            # 段内混写（裸 `[3-5秒]` 与「【时间轴】0-3s：」并列）时，旧版只认前者，
+            # 带前缀的镜行落进 plain 且因「已有镜」不再走 K-lite-2 兜底 → 静默丢镜。
+            fmt = TS_AXIS_RE.match(s) or TS_RE.match(TS_PREFIX_RE.sub("", s))
+            if not fmt and re.match(r"^\s*(\[|【时间轴】)", s) and re.search(r"秒|[-~—]", s):
+                # 形如时间戳却解析不了：记账，不许当正文吞掉（v7.1.1）
+                seg["warnings"].append("时间戳无法解析：%s" % s[:30])
+                continue
             if fmt:
                 try:
                     start, end = to_seconds(fmt.group(1)), to_seconds(fmt.group(2))

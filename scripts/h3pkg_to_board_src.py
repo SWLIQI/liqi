@@ -65,7 +65,9 @@ def parse_units(text):
             body.append(u['lines'][i])
             i += 1
         u['body'] = '\n'.join(body).strip('\n')
-        u['params'] = [l.strip() for l in u['lines'][i:] if l.strip().startswith('#')]
+        # 参数区一律收（不只 `#` 开头的行）：H3 包里参数常写成「【镜头参数】…」
+        # 或裸文本，旧版只收 markdown 标题 → 整段参数静默丢失（v7.1.1）
+        u['params'] = [l.strip() for l in u['lines'][i:] if l.strip() and l.strip() != '——']
     return units
 
 

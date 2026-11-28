@@ -51,7 +51,12 @@ def para_text(p):
 
 def extract(path):
     with zipfile.ZipFile(path) as z:
-        xml = z.read('word/document.xml')
+        try:
+            xml = z.read('word/document.xml')
+        except KeyError:
+            # 合法 zip 但不是 Word 文档（或包残缺）：说清楚缺什么，
+            # 不许把 KeyError 甩成 traceback（v7.1.2 自测撞出）
+            raise ValueError('包里没有 word/document.xml——确认这是 Word 文档，不是压错的别的 zip')
     root = ET.fromstring(xml)
     body = root.find(W + 'body')
     out = []
@@ -120,7 +125,7 @@ def main():
 
     try:
         text = extract(args.docx)
-    except (OSError, UnicodeDecodeError, zipfile.BadZipFile) as e:
+    except (OSError, UnicodeDecodeError, zipfile.BadZipFile, ValueError) as e:
         print('[-] 剧本 docx 读不了：%s' % e, file=sys.stderr)
         sys.exit(1)
     if args.std:

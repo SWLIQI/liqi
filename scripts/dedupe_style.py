@@ -196,6 +196,10 @@ def main():
         print("文件不存在：%s" % target)
         return 2
 
+    if reg_arg and not os.path.exists(reg_arg):
+        # 显式指了注册表却不存在时必须报错：静默退回种子词表 = 用错词表改文件（v7.1.1）
+        print("--registry 指定的文件不存在：%s（不退回种子词表，先确认路径）" % reg_arg)
+        return 2
     reg = find_registry(reg_arg, target)
     if not reg:
         print("找不到 style-registry.json，也找不到 skill 的种子文件。用 --registry 指定。")

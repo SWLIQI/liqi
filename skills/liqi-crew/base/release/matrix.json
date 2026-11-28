@@ -1,0 +1,187 @@
+{
+  "schema": "liqi.matrix.v1",
+  "updated": "2026-11-28",
+  "note": "面 × 门 × 样例矩阵。口径：面无关门全跑；专用门按面分流；无样例面显式降级并记覆盖来源。",
+  "faces": {
+    "2.0": {
+      "packs": [
+        "圆桌 2x0"
+      ],
+      "gates": {},
+      "status": "green",
+      "note": "有正式样例 1 份，面 × 门全格实测"
+    },
+    "2.5": {
+      "packs": [
+        "A2 夜巡",
+        "E01S02",
+        "梦中人 场1"
+      ],
+      "gates": {},
+      "status": "green",
+      "note": "有正式样例 3 份，面 × 门全格实测"
+    },
+    "H3": {
+      "packs": [
+        "H3 最小基准"
+      ],
+      "gates": {},
+      "status": "green",
+      "note": "有正式样例 1 份，面 × 门全格实测"
+    }
+  },
+  "cells": [
+    {
+      "pack": "A2 夜巡",
+      "path": "examples/黄金样例_A2_夜巡/包.md",
+      "face": "2.5",
+      "gates": {
+        "check_prompt": {
+          "verdict": "warn",
+          "error": 0,
+          "warning": 6,
+          "exit": 0
+        },
+        "check_prompt_h3": {
+          "verdict": "n/a",
+          "reason": "check_prompt_h3 是 H3 面专用门，2.5 面跑它会出假红（见 wrong_face_probe 实测）；按面分流，不按退出码一刀切",
+          "measured_wrong_face": null
+        },
+        "audit_risk": {
+          "verdict": "ok",
+          "risk": 0,
+          "severity_note": "无 🔴 时风险分为建议级（与 audit_all 同档）",
+          "exit": 0
+        },
+        "audit_literal": {
+          "verdict": "ok",
+          "exit": 0,
+          "severity_note": "未解析到结果行，按退出码兜底"
+        }
+      }
+    },
+    {
+      "pack": "E01S02",
+      "path": "examples/黄金样例_E01S02/包.md",
+      "face": "2.5",
+      "gates": {
+        "check_prompt": {
+          "verdict": "warn",
+          "error": 0,
+          "warning": 5,
+          "exit": 0
+        },
+        "check_prompt_h3": {
+          "verdict": "n/a",
+          "reason": "check_prompt_h3 是 H3 面专用门，2.5 面跑它会出假红（见 wrong_face_probe 实测）；按面分流，不按退出码一刀切",
+          "measured_wrong_face": null
+        },
+        "audit_risk": {
+          "verdict": "ok",
+          "risk": 0,
+          "severity_note": "无 🔴 时风险分为建议级（与 audit_all 同档）",
+          "exit": 0
+        },
+        "audit_literal": {
+          "verdict": "ok",
+          "exit": 0,
+          "severity_note": "未解析到结果行，按退出码兜底"
+        }
+      }
+    },
+    {
+      "pack": "梦中人 场1",
+      "path": "examples/实战_梦中人_场1/包.md",
+      "face": "2.5",
+      "gates": {
+        "check_prompt": {
+          "verdict": "warn",
+          "error": 0,
+          "warning": 6,
+          "exit": 0
+        },
+        "check_prompt_h3": {
+          "verdict": "n/a",
+          "reason": "check_prompt_h3 是 H3 面专用门，2.5 面跑它会出假红（见 wrong_face_probe 实测）；按面分流，不按退出码一刀切",
+          "measured_wrong_face": null
+        },
+        "audit_risk": {
+          "verdict": "ok",
+          "risk": 0,
+          "severity_note": "无 🔴 时风险分为建议级（与 audit_all 同档）",
+          "exit": 0
+        },
+        "audit_literal": {
+          "verdict": "ok",
+          "exit": 0,
+          "severity_note": "未解析到结果行，按退出码兜底"
+        }
+      }
+    },
+    {
+      "pack": "圆桌 2x0",
+      "path": "examples/实战_圆桌2x0_EP01/包.md",
+      "face": "2.0",
+      "gates": {
+        "check_prompt": {
+          "verdict": "warn",
+          "error": 0,
+          "warning": 12,
+          "exit": 0
+        },
+        "check_prompt_h3": {
+          "verdict": "n/a",
+          "reason": "check_prompt_h3 是 H3 面专用门，2.0 面跑它会出假红（见 wrong_face_probe 实测）；按面分流，不按退出码一刀切",
+          "measured_wrong_face": null
+        },
+        "audit_risk": {
+          "verdict": "warn",
+          "risk": 10,
+          "severity_note": "无 🔴 时风险分为建议级（与 audit_all 同档）",
+          "exit": 2
+        },
+        "audit_literal": {
+          "verdict": "warn",
+          "candidates": 1,
+          "severity_note": "候选 ≠ 阻断（脚本只报候选，须人工判；与 audit_all 同档）",
+          "exit": 2
+        }
+      }
+    },
+    {
+      "pack": "H3 最小基准",
+      "path": "examples/黄金样例_H3_最小/包.md",
+      "face": "H3",
+      "gates": {
+        "check_prompt": {
+          "verdict": "n/a",
+          "reason": "check_prompt 是 2.0 / 2.5 面专用门，H3 面跑它会出假红（见 wrong_face_probe 实测）；按面分流，不按退出码一刀切",
+          "measured_wrong_face": null
+        },
+        "check_prompt_h3": {
+          "verdict": "ok",
+          "error": 0,
+          "warning": 0,
+          "exit": 0
+        },
+        "audit_risk": {
+          "verdict": "ok",
+          "risk": 0,
+          "severity_note": "无 🔴 时风险分为建议级（与 audit_all 同档）",
+          "exit": 0
+        },
+        "audit_literal": {
+          "verdict": "ok",
+          "exit": 0,
+          "severity_note": "未解析到结果行，按退出码兜底"
+        }
+      }
+    }
+  ],
+  "wrong_face_probe": {
+    "pack": "A2 夜巡",
+    "face": "2.5",
+    "exit": 1,
+    "conclusion": "H3 专用门在 2.5 面退出码 1 —— 属「门不属于这个面」，不是包挂了；矩阵因此按面分流，不按退出码一刀切"
+  }
+}
