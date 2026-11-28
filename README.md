@@ -9,6 +9,12 @@ A prompt-forging skill that turns a story / screenplay / rough storyboard into
 production-ready prompts for AI video models, with asset, screenplay and acting
 layers built in upstream.
 
+> **TL;DR** —— 剧本进，镜头包出，中间过六道机器门：**57** 个风格锚（50 已落值）· **69** 个校验脚本 · **6** 道交付门 · **有 ERROR 不许交付**。
+
+```bash
+git clone https://github.com/SWLIQI/liqi   # 根目录即主包，放进 skills/，目录名 liqi-video-forge
+```
+
 当前版本 **v7.5.3**。仓库根目录是主包；`skills/` 下另有独立专家团和五款专精包。
 
 > **名字**：skill 的 `name` 是 `liqi-video-forge`。旧中文品牌名已停用；历史文档里的旧称呼按 `liqi-video-forge` 理解即可。
