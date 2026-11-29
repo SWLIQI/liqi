@@ -210,12 +210,12 @@ pip install -r requirements.txt   # matplotlib + pillow，仅两个脚本需要
 
 ```
 SKILL.md                 主 pipeline（Step -1 ~ Step 6）——入口层
-references/              136 份文件（顶层 132 md + 4 JSON；另 external/ 16 份）
+references/              136 份文件（顶层 132 md + 4 JSON；另 external/ 18 个文件）
                          ├ 50 份已落值风格锚 + 1 份风格锚模板
                          ├ 工作流_写镜细则.md ＋ 工作流_交付三步.md
                          ├ 六层规则文件（资产/空间/视听/表演/质控/叙事）
                          ├ 三面适配（MiniMaxH3 / Seedance2.5 / Seedream5）
-                         ├ external/ 16 份第三方参考数据（MIT / MIT-0 / Apache-2.0 / MIT+署名）
+                         ├ external/ 18 个第三方参考文件（MIT / MIT-0 / Apache-2.0 / MIT+署名）
                          └ 术语对照表_glossary.md（中英对照，英文用户从这里进）
 scripts/                 69 个机械校验与工具脚本（14 个 Node + 54 个 Python + 1 个 bash；另有 1 个 PowerShell 入口）
 fixtures/                G3/G4 正反例包与 manifest；好包必绿、坏包必红且红在期望码上
@@ -313,7 +313,7 @@ LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / req
 
 ## 第三方内容
 
-`references/external/` 收录了 16 份开源项目的文件（**MIT / MIT-0 / Apache-2.0 / MIT+署名**，原样未改 + 来源·许可头注），
+`references/external/` 收录了 18 个文件（来自 9 个上游仓库；**MIT / MIT-0 / Apache-2.0 / MIT+署名**，原样未改 + 来源·许可头注），
 用于横向调研与互证。另有调研对象因上游**未声明许可**，本仓库只记来源与自己的结论、不复制其内容。
 
 完整清单、版权行与许可文本见 **THIRD-PARTY-NOTICES.md**。

@@ -194,12 +194,12 @@ Optional external skills (**everything works without them**): MiniMax `h3-prompt
 
 ```
 SKILL.md                 main pipeline (Step -1 ~ Step 6) — entry layer
-references/              136 files (132 md at top level + 4 JSON; plus 16 under external/)
+references/              136 files (132 md at top level + 4 JSON; plus 18 under external/)
                          ├ 50 ready style anchors + 1 anchor template
                          ├ workflow references for writing and delivery
                          ├ six layer rule files (asset / spatial / audiovisual / acting / QC / narrative)
                          ├ three surface adaptations (MiniMaxH3 / Seedance2.5 / Seedream5)
-                         ├ external/ 16 third-party reference files (MIT / MIT-0 / Apache-2.0 / MIT+attribution)
+                         ├ external/ 18 third-party reference files (MIT / MIT-0 / Apache-2.0 / MIT+attribution)
                          └ 术语对照表_glossary.md — CN↔EN glossary
 scripts/                 69 checkers and tools (14 Node + 54 Python + 1 bash; plus 1 PowerShell entry point)
 fixtures/                G3/G4 positive/negative packs and manifest; bad packs must fail on the expected code
@@ -315,7 +315,7 @@ The table above lists the 50 with ready anchors; the remaining 7 pending ids are
 
 ## Third-party content
 
-`references/external/` carries 16 files from open-source projects (**MIT / MIT-0 / Apache-2.0 / MIT+attribution**, included
+`references/external/` carries 18 files from 9 upstream open-source projects (**MIT / MIT-0 / Apache-2.0 / MIT+attribution**, included
 verbatim with a source + licence header). One research target is deliberately **not** included —
 its upstream repository declares no licence at all — so only the link and our own conclusions are
 recorded, never its content.

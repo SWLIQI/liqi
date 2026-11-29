@@ -158,7 +158,7 @@ H3 单条 **4–15 秒**，超过必拆——**滑窗阈值从 20 秒降到 15 �
 
 ## Load Map（高频十二条；其余查索引）
 
-按需取 1–2 份，**不要一次全加载**。**108 条全表 = `references/INDEX.json`**（每条带 `触发 / 加载 / files / scripts`，可脚本检索）；逐份文件「里面有什么」见 `references/README-索引.md`。
+按需取 1–2 份，**不要一次全加载**。**113 条全表 = `references/INDEX.json`**（每条带 `触发 / 加载 / files / scripts`，可脚本检索）；逐份文件「里面有什么」见 `references/README-索引.md`。
 
 | 情况 | 加载 |
 |---|---|
@@ -177,7 +177,7 @@ H3 单条 **4–15 秒**，超过必拆——**滑窗阈值从 20 秒降到 15 �
 | 改规则 / 改脚本后自检（维护动作） | `scripts/run_all_checks.ps1 --full`（Windows）／`bash scripts/run_all_checks.sh` ＋ `node scripts/check_skill.mjs` |
 | 换机 / 首次装 / 自测突然大面积红 | `node scripts/check_env.mjs`（环境医生；`run_all_checks` 第 0 步已预检） |
 
-**查不到就查索引**：`references/INDEX.json` 是唯一权威路由表，108 条 = 原 Load Map 101 条 + U17 分册细路由 7 条（原表于 v6.21.0 整体迁入，逐行带 `files` 与 `scripts`）。新增 references 文档必须先在索引登记，否则 `check_refs_reachable.py` 报孤儿。
+**查不到就查索引**：`references/INDEX.json` 是唯一权威路由表，113 条（原表于 v6.21.0 整体迁入，逐行带 `files` 与 `scripts`）。新增 references 文档必须先在索引登记，否则 `check_refs_reachable.py` 报孤儿。
 
 **看到报错码不知道是什么**：查 `references/00_规则总表.md`（规则码唯一事实源，216 个码：语义 E/W 179 ／ 项目级门 20 ／ 契约核销 CT1~CT8 ／ 冲突 K1~K9，逐条给严重度、脚本与行号）。表由 `scripts/build_rule_table.py` 从脚本字面量生成，`scripts/check_rule_table.py` 双向对照——**脚本改了码而表没重生，门会红**。
 

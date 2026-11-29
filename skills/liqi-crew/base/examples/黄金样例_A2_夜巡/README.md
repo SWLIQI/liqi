@@ -25,11 +25,11 @@
 python scripts/audit_all.py examples/黄金样例_A2_夜巡/包.md
 ```
 
-## 实测结果（2026-10-17）
+## 实测结果（2026-10-17 首跑；2026-11-30 复跑）
 
 | 门 | 结果 |
 |---|---|
-| `check_prompt.mjs`（含 `--beats`） | **1 error / 6 warning**（v5.43.0 实测：镜7 第二段「段头摇臂 + 正文快推」并存，按「一段只留一个主运镜」属真违规；v5.37.8~v5.42.0 期间显示的 3 error 含 2 条词表假红，已随词表修复消除） |
+| `check_prompt.mjs`（含 `--beats`） | **0 error / 6 warning**（2026-11-30 复跑：镜7 第二段「段头摇臂 + 正文快推」并存的违规已消除；v5.43.0 期间该镜曾报 1 error，v5.37.8~v5.42.0 期间显示的 3 error 含 2 条词表假红，均已随词表修复消除） |
 | `audit_literal.py` | **0 候选** |
 | `audit_risk.py` | **风险分 0** |
 | `audit_project.py --auto` | **0 error / 0 warning**（门覆盖 **18/18**） |
