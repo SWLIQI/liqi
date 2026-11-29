@@ -124,8 +124,13 @@ function Assert-ParityWithSh {
         $shName = $m.Groups[1].Value; $shCmd = $m.Groups[3].Value
         $me = $STEPS[$i]
         # .sh 写的是 "$NODE selftest_x.mjs"，统一成 node/python + 参数序列再比
-        $shCmdNorm = $shCmd -replace '\$NODE', 'node' -replace '\$PY', 'py'
-        $myCmdNorm = ($me.Exe + ' ' + ($me.Argv -join ' '))
+        # ${COPY_ARGS[*]} / ${COPY_ARGS[@]} 是空数组占位（普通模式展开为空、包体检模式才带 --package），
+        # 静态比对时按空值处理，不能让占位符本身成为一个 argv token。
+        # 同理 ps1 侧条件追加的 --package 也是同一条件参数，比对时一并剔除，两边都按结构比。
+        $shClean = $shCmd -replace '\$NODE', 'node' -replace '\$PY', 'py' -replace '\$\{COPY_ARGS\[\*\]\}', '' -replace '\$\{COPY_ARGS\[@\]\}', ''
+        $shCmdNorm = ($shClean -replace '\s+', ' ').Trim()
+        $myArgv = ($me.Argv | Where-Object { $_ -ne '--package' }) -join ' '
+        $myCmdNorm = ($me.Exe + ' ' + $myArgv.Trim()).Trim()
         if ($shName -ne $me.Name -or $shCmdNorm -ne $myCmdNorm) {
             $bad += ("  第 {0} 步：.sh「{1}」/ 「{2}」　↔　.ps1「{3}」/ 「{4}」" -f ($i + 1), $shName, $shCmdNorm, $me.Name, $myCmdNorm)
         }
