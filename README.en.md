@@ -13,7 +13,7 @@ instead of patching them afterwards.
 > **TL;DR** — script in, shot pack out, six mechanical gates in between: **57** style anchors (50 resolved) · **69** checker scripts · **6** delivery gates · **no ERROR, no delivery**.
 
 ```bash
-git clone https://github.com/SWLIQI/liqi   # repo root is the skill; drop into skills/ as liqi-video-forge
+git clone https://github.com/SWLIQI/liqi-video-forge   # repo root is the skill; drop into skills/ as liqi-video-forge
 ```
 
 Current version **v7.5.3**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.

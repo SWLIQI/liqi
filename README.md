@@ -1,6 +1,6 @@
 # liqi-video-forge
 
-[![version](https://img.shields.io/badge/version-v7.5.3-A63A24?style=flat-square)](https://github.com/SWLIQI/liqi) [![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square)](https://github.com/SWLIQI/liqi#交付前必跑) [![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square)](LICENSE) [![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)](#)
+[![version](https://img.shields.io/badge/version-v7.5.3-A63A24?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge) [![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge#交付前必跑) [![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square)](LICENSE) [![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)](#)
 
 [English README](README.en.md) · **中文版**
 
@@ -16,7 +16,7 @@ layers built in upstream.
 > **TL;DR** —— 剧本进，镜头包出，中间过六道机器门：**57** 个风格锚（50 已落值）· **69** 个校验脚本 · **6** 道交付门 · **有 ERROR 不许交付**。
 
 ```bash
-git clone https://github.com/SWLIQI/liqi   # 根目录即主包，放进 skills/，目录名 liqi-video-forge
+git clone https://github.com/SWLIQI/liqi-video-forge   # 根目录即主包，放进 skills/，目录名 liqi-video-forge
 ```
 
 当前版本 **v7.5.3**。仓库根目录是主包；`skills/` 下另有独立专家团和五款专精包。

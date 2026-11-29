@@ -3,7 +3,7 @@
 8 个场型 × 3 条镜头骨架（景别机位 / 主运镜 / 时间轴 / 必锁 / 已知失败），
 外加一份运镜用词检查器：具名复合镜头、抽象词、超纲运镜，三类默认 ERROR。
 
-从 [liqi-video-forge](https://github.com/SWLIQI/liqi) v6.19.8 的镜头骨架库抽出，不依赖主包。
+从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 的镜头骨架库抽出，不依赖主包。
 
 ## 运行前提
 

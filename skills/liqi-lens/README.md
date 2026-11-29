@@ -3,7 +3,7 @@
 把一场戏拆成可执行镜头表：**景别 / 角度 / 视角 / 光位 / 光比 / 轴线 / 时长 / 三任务**。
 输出可直接投喂的镜头卡，并机检轴线与可算的分镜配额（Q2 常规机位需人工）。
 
-从 [liqi-video-forge](https://github.com/SWLIQI/liqi) v6.19.8 的视听层、光学块、轴线规则与配额规范抽出，不依赖主包。
+从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 的视听层、光学块、轴线规则与配额规范抽出，不依赖主包。
 
 ## 运行前提
 

@@ -2,7 +2,7 @@
 
 50 种已落值的视觉风格，按题材挑，取参数块，附崩点与反制。
 
-从 [liqi-video-forge](https://github.com/SWLIQI/liqi) v6.19.8 抽出来，**不依赖主包**。
+从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 抽出来，**不依赖主包**。
 
 ## 运行前提
 
