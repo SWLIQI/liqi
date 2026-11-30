@@ -71,7 +71,7 @@ node scripts/check_prompt.mjs <包.md> --style references/风格锚_模板.md   
 node scripts/check_prompt.mjs <包.md> --beats <节拍清单>                  # 台词一致性断言
 node scripts/check_prompt_h3.mjs <包.md>                                 # H3 包专用（不可混跑）
 python scripts/audit_literal.py <包.md>                                  # 抽象九类 + J + K + M 类
-python scripts/audit_utility.py <包.md>                                  # 模型可执行性 8 码 W-MU-*（v7.2.0 新增门）
+python scripts/audit_utility.py <包.md>                                  # 模型可执行性 9 码 W-MU-*（v7.2.0 新增门）
 python scripts/audit_project.py <包.md> --auto                           # 项目级 A/C/C2/D/D2/D3/F/G/N/R/S/V/Z 门
 node scripts/check_style.mjs <包.md> [--registry <registry.json>]         # S0~S11 风格门
 python scripts/audit_risk.py <包.md>                                     # 过审风险分
@@ -100,10 +100,10 @@ python scripts/scan_conflicts.py                                         # 改�
 | `E-*` / `W-*` | `check_prompt.mjs` | 语义 179 个，与总表**两向一致**（`check_skill.mjs` 第二项核过）。**E 全 P0**；结构缺失类 W 为 P1；节奏密度审美类 W 为 P2 |
 | `S0`~`S11` | `check_style.mjs` | S6 头身比混档是 WARN；S10 色域越界 WARN；**S11 命中禁用项是 ERROR** |
 | `A/C/C2/D/D2/D3/F/G/N/R/S/V/Z` | `audit_project.py` | G 门台账七码；F 门资产层七条断言；V 门断言纪律与段缝声明；N4 伏笔 / N5-N6 集级结构 |
-| `W-COMBAT-*` 十一码 | `audit_project.py` | **只有 TIER-UNDECLARED 是 ERROR**，其余 WARN；豁免表见专项文件第九节 |
+| `W-COMBAT-*` 十码 + `E-COMBAT-TIER-UNDECLARED` | `check_prompt.mjs` | **只有 TIER-UNDECLARED 是 ERROR**，其余 WARN；豁免表见专项文件第九节 |
 | `CT1`~`CT8` | `audit_contract.py` | 阶段产物完整性。**CT2 / CT6 / CT7 不接受豁免** |
 | `M 类` | `audit_literal.py` | 模型行为禁用字，**高危命中退 2** |
-| `W-MU-*` | `audit_utility.py` | 模型可执行性 8 码：A 进不了模型 / B 读得到无收益 / C 会反向执行 / `KIT-SPLIT` 同机位被拆碎 |
+| `W-MU-*` | `audit_utility.py` | 模型可执行性 9 码：A 进不了模型 / B 读得到无收益 / C 会反向执行 / `KIT-SPLIT` 同机位被拆碎 |
 
 ## 三级门禁（结果不能只当 warning 看，要按后果定级）
 

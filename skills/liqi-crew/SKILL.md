@@ -1,8 +1,8 @@
 ---
 name: liqi-crew
 description: "liqi 七角色 AI 视频专家团。当用户要求专家团、多角色协作、团队流水线、逐环节评审或并行制作视频提示词包时使用。定席负责派发与汇编，述文、塑形、构镜、付呈、声轨、过检分别负责叙事、资产、分镜、投放、声音与质控；规则与机检统一调用包内 base/ 的 liqi-video-forge。"
-version: "1.6.0"
-base_version: "7.5.3"
+version: "1.6.1"
+base_version: "7.5.4"
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ license: MIT
 
 - 编排协议：本文件。
 - 角色定义：`agents/`。
-- 规则与脚本：`base/`，内含 `liqi-video-forge v7.5.3`。
+- 规则与脚本：`base/`，内含 `liqi-video-forge v7.5.4`。
 - 头像：`avatars/`。
 
 所有机检命令都在 `base/` 根目录执行。不要在本包根目录寻找第二份 `references/` 或 `scripts/`。

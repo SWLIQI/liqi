@@ -2,7 +2,7 @@
 
 七角色协作的 AI 视频提示词流水线，作为**独立 skill** 发行，不并入 `liqi-video-forge` 主包。
 
-本包自带 `base/`，内含 `liqi-video-forge v7.5.3` 规则与机检底座；安装 `liqi-crew` 后无需另装主包即可运行。
+本包自带 `base/`，内含 `liqi-video-forge v7.5.4` 规则与机检底座；安装 `liqi-crew` 后无需另装主包即可运行。
 
 ## 名册
 
@@ -33,7 +33,7 @@
 SKILL.md                 专家团编排协议
 agents/                  七份角色定义
 avatars/                 七位成员与团队头像
-base/                    liqi-video-forge v7.5.3 完整规则与机检底座
+base/                    liqi-video-forge v7.5.4 完整规则与机检底座
 scripts/check_crew.mjs   包级集成检查
 package.json             npm test 入口
 ```

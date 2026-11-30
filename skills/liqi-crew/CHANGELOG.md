@@ -1,5 +1,11 @@
 # liqi-crew 变更日志
 
+## 1.6.1 — 2026-11-30（审视修正：底座升 7.5.4）
+
+- `base/` 重新镜像主包 v7.5.4（规则、机检、fixtures、维护资产），`base_version` 同步。
+- `agents/liqi-storyboard.md`：删掉 v6.4.0 已废止的「段末补 1 秒接戏全景」必读与自检项，改为现行跨段衔接四机制（【跨段继承】声明＋实际尾帧验收＋first_frame 硬绑定＋锁行复述 C13）。
+- `agents/liqi-qc.md` / `liqi-storyboard.md`：W-COMBAT 归属与码数改为十一码（十 W + E-TIER，实现于 check_prompt.mjs）、W-MU 九码。
+
 ## 1.6.0 — 2026-11-28（独立 skill 发行）
 
 - 专家团从主包集成形态拆出，根目录提供独立 `SKILL.md`，`name: liqi-crew`。

@@ -2,7 +2,7 @@
 
 A seven-role AI video-prompt pipeline shipped as a **standalone skill**, separate from `liqi-video-forge`.
 
-The package bundles its runtime base under `base/`: `liqi-video-forge v7.5.3`, including rules, mechanical gates, fixtures and maintenance tests. No separate main-pack installation is required.
+The package bundles its runtime base under `base/`: `liqi-video-forge v7.5.4`, including rules, mechanical gates, fixtures and maintenance tests. No separate main-pack installation is required.
 
 ## Roles
 

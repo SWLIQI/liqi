@@ -34,7 +34,7 @@ const crewName = crewFm.match(/^name:\s*["']?([^"'\r\n]+)/m)?.[1];
 const baseName = baseFm.match(/^name:\s*["']?([^"'\r\n]+)/m)?.[1];
 
 if (crewName !== 'liqi-crew') errors.push(`crew name = ${crewName}`);
-if (crewVersion !== '1.6.0') errors.push(`crew version = ${crewVersion}`);
+if (crewVersion !== '1.6.1') errors.push(`crew version = ${crewVersion}`);
 if (baseName !== 'liqi-video-forge') errors.push(`base name = ${baseName}`);
 if (!baseVersion || bundledVersion !== baseVersion) errors.push(`base_version ${baseVersion} != bundled ${bundledVersion}`);
 
