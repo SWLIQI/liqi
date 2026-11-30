@@ -1,28 +1,49 @@
 # liqi-video-forge
 
+![version](https://img.shields.io/badge/version-v7.5.4-A63A24?style=flat-square) ![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square) ![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)
+
 [中文版 README](README.md) · **English**
+
+![liqi-video-forge: prompts aren’t written, they’re compiled — and gated](assets/README-hero-en.png)
 
 Turn a story, a screenplay or a rough storyboard into **production-ready prompts you can paste
 straight into an AI video model** — and build the asset, screenplay and acting layers upstream
 instead of patching them afterwards.
 
-Current version **v7.5.3**. This package contains only the `liqi-video-forge` main skill; the seven-role expert crew ships separately as `liqi-crew`.
+> **TL;DR** — script in, shot pack out, six mechanical gates in between: **57** style anchors (50 resolved) · **69** checker scripts · **6** delivery gates · **no ERROR, no delivery**.
+
+```bash
+git clone https://github.com/SWLIQI/liqi-video-forge   # repo root is the skill; drop into skills/ as liqi-video-forge
+```
+
+Current version **v7.5.4**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.
 
 > **Names**: the skill `name` is `liqi-video-forge`. The old Chinese brand name is retired; where historical documents still mention it, read it as `liqi-video-forge`.
 
+**Jump to**: [Why this exists](#why-this-exists) · [Mandatory checks before delivery](#mandatory-checks-before-delivery) · [A real pack](examples/黄金样例_A2_夜巡/包.md) · [Repository layout](#repository-layout) · [Boundaries](#boundaries)
+
 ---
 
-## Package map
+## Repository map
 
 | What you want | Where | Version |
 |---|---|---|
-| **Main pack** (full Step -1 ~ Step 6 pipeline) | repository root, entry [`SKILL.md`](SKILL.md) | v7.5.3 |
-| Rules and style anchors | [`references/`](references/) | with main pack |
-| Mechanical gates and maintenance tests | [`scripts/`](scripts/) | with main pack |
-| Positive/negative fixtures and release ledger | [`fixtures/`](fixtures/) ／ [`release/`](release/) | with main pack |
+| **Main pack** (full Step -1 ~ Step 6 pipeline) | repository root, entry [`SKILL.md`](SKILL.md) | v7.5.4 |
+| **Seven-role expert crew** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.1 |
+| Character consistency self-check (4-View sheet, face / wardrobe / interlock) | [`skills/liqi-cast/`](skills/liqi-cast/SKILL.md) | 0.2.2 |
+| 50 pre-filled style anchors (hex / camera / break modes) | [`skills/liqi-style/`](skills/liqi-style/SKILL.md) | 0.2.2 |
+| 8×3 scene-type camera skeletons (three hard blocks) | [`skills/liqi-move/`](skills/liqi-move/SKILL.md) | 0.2.1 |
+| Shot list and light (size / FOV / light position / axis / quotas) | [`skills/liqi-lens/`](skills/liqi-lens/SKILL.md) | 0.2.1 |
+| Screenplay gates and dialogue (five gates / seven dimensions / speech-rate scheduling) | [`skills/liqi-script/`](skills/liqi-script/SKILL.md) | 0.2.1 |
+| Index of the six sub-packs | [`skills/README.md`](skills/README.md) | — |
 | Release history | [`CHANGELOG.md`](CHANGELOG.md) | — |
 
-Install `liqi-crew` separately when you need the expert team. This pack does not contain `crew/`, `agents/`, `avatars/` or team plugin metadata.
+The main pack, expert crew and five specialization packs are independent skill directories. The crew bundles `base/` bound to main pack v7.5.4; the specialization packs still extract fields from the main pack and can verify provenance with `check_sync.mjs`:
+
+```bash
+node skills/liqi-cast/scripts/check_sync.mjs .
+node skills/liqi-crew/scripts/check_crew.mjs
+```
 
 ---
 
@@ -42,6 +63,8 @@ This skill breaks that into layers you can check mechanically:
 | Spatial layer | Step 3 | axis three states, four blocking elements, framing-radius rule |
 | Audiovisual layer | Step 3 | three-task rule, colour budget, anti-adjective translation |
 | QC layer | Step 4 | P0–P2 gates, three-step re-verification, content-risk loop |
+
+![Six layers resolved, six gates sweeping them up: screenplay → assets → acting → space → audiovisual → QC, compiled into a shot pack](assets/README-pipeline.png)
 
 ### Two beliefs that run through everything
 
@@ -127,13 +150,17 @@ node scripts/selftest_check_style.mjs     # 10 break-through cases (incl. negati
 node scripts/gates_stats.mjs <dir>
 ```
 
-### Entry-point verification status (v7.5.3)
+### Entry-point verification status (v7.5.4)
 
 `bash scripts/run_all_checks.sh --full` was executed in Git Bash: **35/35 steps passed and 3/3 official samples matched baseline** in package mode. `run_all_checks.ps1` was syntax-checked and its 35-step table passed parity with the bash entry; the full PowerShell run was not executed in this environment.
 
 Package mode uses `LIQI_PACKAGE_CHECK=1` so the test does not read or modify installed copies. External copy sync remains unchecked, and unchecked is not pass.
 
 **Any ERROR blocks delivery.**
+
+![The real ledger from the golden sample: six gates run end to end, 0 blockers, gate coverage 18/18, plus 6 wording warnings and 1 item left for human review](assets/README-gate-ledger.png)
+
+Where that ledger came from: the finished pack sits at [`examples/黄金样例_A2_夜巡/包.md`](examples/黄金样例_A2_夜巡/包.md) — shot numbers, inlined identity, style lock, light budget, all in the file itself.
 
 The five checkers `check_prompt.mjs`, `check_prompt_h3.mjs`, `check_style.mjs`, `audit_literal.py`
 and `audit_risk.py` append every run to a `.gates.jsonl` next to the file being checked
@@ -167,12 +194,12 @@ Optional external skills (**everything works without them**): MiniMax `h3-prompt
 
 ```
 SKILL.md                 main pipeline (Step -1 ~ Step 6) — entry layer
-references/              136 files (132 md at top level + 4 JSON; plus 16 under external/)
+references/              136 files (132 md at top level + 4 JSON; plus 18 under external/)
                          ├ 50 ready style anchors + 1 anchor template
                          ├ workflow references for writing and delivery
                          ├ six layer rule files (asset / spatial / audiovisual / acting / QC / narrative)
                          ├ three surface adaptations (MiniMaxH3 / Seedance2.5 / Seedream5)
-                         ├ external/ 16 third-party reference files (MIT / MIT-0 / Apache-2.0 / MIT+attribution)
+                         ├ external/ 18 third-party reference files (MIT / MIT-0 / Apache-2.0 / MIT+attribution)
                          └ 术语对照表_glossary.md — CN↔EN glossary
 scripts/                 69 checkers and tools (14 Node + 54 Python + 1 bash; plus 1 PowerShell entry point)
 fixtures/                G3/G4 positive/negative packs and manifest; bad packs must fail on the expected code
@@ -180,13 +207,15 @@ release/                 releases.json release ledger + matrix.json model-face m
 docs/changelog/          9 archive shards; CHANGELOG.md keeps recent versions and the archive index
 examples/                5 sample sets, 31 files; covers Seedance 2.0 / 2.5 and H3
 docs/                    sample-emotion-curve.png
+skills/                  independent expert crew and five specialization packs
+                         ├ liqi-crew/ v1.6.1 (bundles base/ v7.5.4)
+                         └ liqi-cast / liqi-style / liqi-move / liqi-lens / liqi-script
 LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / requirements.txt
 ```
 
-The root is the standalone `liqi-video-forge` pack. The seven-role expert crew is a separate `liqi-crew` skill and is not included here.
+The root is the standalone `liqi-video-forge` pack. `skills/liqi-crew/` is the independent expert crew; the main pack does not contain the team orchestrator, role definitions or avatars.
 
-The repository carries Markdown sources only. Convert to docx / PDF on demand when you need to
-hand something to a non-technical collaborator.
+The repository is primarily Markdown source, with covers and avatars stored as original assets. Convert to docx / PDF on demand when you need to hand something to a non-technical collaborator.
 
 ---
 
@@ -286,7 +315,7 @@ The table above lists the 50 with ready anchors; the remaining 7 pending ids are
 
 ## Third-party content
 
-`references/external/` carries 16 files from open-source projects (**MIT / MIT-0 / Apache-2.0 / MIT+attribution**, included
+`references/external/` carries 18 files from 9 upstream open-source projects (**MIT / MIT-0 / Apache-2.0 / MIT+attribution**, included
 verbatim with a source + licence header). One research target is deliberately **not** included —
 its upstream repository declares no licence at all — so only the link and our own conclusions are
 recorded, never its content.

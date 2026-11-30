@@ -308,3 +308,4 @@ Restrained low-frequency scoring, no swelling strings.
 | 出片不对 | `失败诊断与返修映射.md` + `h3-shot-iteration` skill |
 | 去立体化扫描 | **不要跑 `dedupe_style.py --style ink-wash-2d`**（它是「去立体」的，本轨要体积），按 §9.1 手工清 |
 | 风格选型与 id 查表 | `风格路由表.md`；数值一律回查 L0 注册表 的 `photoreal-pbr` 条目，不抄本文件副本 |
+

@@ -1,6 +1,6 @@
 # liqi-video-forge
 
-[![version](https://img.shields.io/badge/version-v7.5.3-A63A24?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge) [![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge#交付前必跑) [![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square)](LICENSE) [![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)](#)
+[![version](https://img.shields.io/badge/version-v7.5.4-A63A24?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge) [![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge#交付前必跑) [![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square)](LICENSE) [![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)](#)
 
 [English README](README.en.md) · **中文版**
 
@@ -19,7 +19,7 @@ layers built in upstream.
 git clone https://github.com/SWLIQI/liqi-video-forge   # 根目录即主包，放进 skills/，目录名 liqi-video-forge
 ```
 
-当前版本 **v7.5.3**。仓库根目录是主包；`skills/` 下另有独立专家团和五款专精包。
+当前版本 **v7.5.4**。仓库根目录是主包；`skills/` 下另有独立专家团和五款专精包。
 
 > **名字**：skill 的 `name` 是 `liqi-video-forge`。旧中文品牌名已停用；历史文档里的旧称呼按 `liqi-video-forge` 理解即可。
 
@@ -31,8 +31,8 @@ git clone https://github.com/SWLIQI/liqi-video-forge   # 根目录即主包，�
 
 | 你要什么 | 位置 | 版本 |
 |---|---|---|
-| **主包**（Step -1 ~ Step 6 全流程） | 仓库根目录，入口 [`SKILL.md`](SKILL.md) | v7.5.3 |
-| **七角色专家团** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.0 |
+| **主包**（Step -1 ~ Step 6 全流程） | 仓库根目录，入口 [`SKILL.md`](SKILL.md) | v7.5.4 |
+| **七角色专家团** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.1 |
 | 角色一致性自检（4 View 资产板、五官/服装/互锁） | [`skills/liqi-cast/`](skills/liqi-cast/SKILL.md) | 0.2.2 |
 | 50 种已落值风格锚自检（色值/运镜/崩点/多面压句） | [`skills/liqi-style/`](skills/liqi-style/SKILL.md) | 0.2.2 |
 | 8×3 场型运镜骨架（三类强拦截） | [`skills/liqi-move/`](skills/liqi-move/SKILL.md) | 0.2.1 |
@@ -41,7 +41,7 @@ git clone https://github.com/SWLIQI/liqi-video-forge   # 根目录即主包，�
 | 六个子包的索引与用法 | [`skills/README.md`](skills/README.md) | — |
 | 版本变更历史 | [`CHANGELOG.md`](CHANGELOG.md) | — |
 
-主包、专家团和五款专精包都是独立 skill 目录。专家团自带 `base/`，绑定主包 v7.5.3；五款专精包仍从主包抽取字段，可用 `check_sync.mjs` 核验来源：
+主包、专家团和五款专精包都是独立 skill 目录。专家团自带 `base/`，绑定主包 v7.5.4；五款专精包仍从主包抽取字段，可用 `check_sync.mjs` 核验来源：
 
 ```bash
 node skills/liqi-cast/scripts/check_sync.mjs .
@@ -224,7 +224,7 @@ docs/changelog/          9 份历史归档片；主 CHANGELOG.md 保留近期版
 examples/                五套样例，共 31 个文件；覆盖 Seedance 2.0 / 2.5 与 H3 面
 docs/                    sample-emotion-curve.png（情绪曲线脚本的输出样例）
 skills/                 独立专家团与五款专精包
-                         ├ liqi-crew/ v1.6.0（自带 base/ v7.5.3）
+                         ├ liqi-crew/ v1.6.1（自带 base/ v7.5.4）
                          └ liqi-cast / liqi-style / liqi-move / liqi-lens / liqi-script
 LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / requirements.txt
 ```

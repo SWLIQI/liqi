@@ -192,3 +192,4 @@ cp <skill>/references/style-registry.seed.json  <项目>/style-registry.json
 `celshade-guoman-2d` 已落值（`风格锚_国漫赛璐璐2D.md`），可正常引用。
 历史遗留：本文件早期曾把它写成 `status: 待建` 的占位条目，与种子文件和路由表冲突，
 现已统一为「已落值」。**以种子文件的 `status` 字段为准，文档描述落后时按字段走。**
+

@@ -3,6 +3,15 @@
   "_note": "发布四要件台账。每发一版追加一条（首条=最新，版本号递减）。四字段不许空着：空着等于没跑过，不是没问题。baseline/fixtures/matrix 里写实测值，不写「应该没问题」。",
   "releases": [
     {
+      "version": "7.5.4",
+      "date": "2026-11-30",
+      "gate": "全面审视修正（规则矛盾清残 + 子包溯源刷新）",
+      "baseline": "pwsh scripts/run_all_checks.ps1 --full：35/35 全过；样例 3/3 同基线（A2 0E/6W ｜ E01S02 0E/5W ｜ 梦中人 0E/6W）；check_skill 0E/0W（3 项不适用）；check_refs 全可达；check_rule_table 216/216；check_release 0E/0W；check_copies 三副本 0 ERROR",
+      "fixtures": "规则脚本判据未改；check_prompt 155/0、check_fixtures 6 例 / 10 断言 0 ERROR；子包自测 style 34 / move 29 / cast 28 / lens 57 / script 84 全过；check_crew 1.6.1 / base 7.5.4",
+      "matrix": "release/matrix.json 未动：5 例 × 4 门 / 3 面全 green，--verify 0 败",
+      "_fix": "台词三写清残 16 处统一一写优先；crew storyboard 删废止的接戏全景；码数口径机器实数校正；cast/lens/script 溯源刷到 7.5.3 并重算哈希；style seed 还原 HEAD 格式；2.5 面补高差切 / 单向状态 / 速度感三条人工判据；安装副本 D3 偿还"
+    },
+    {
       "version": "7.5.3",
       "date": "2026-11-28",
       "gate": "独立主包发行维护（不含专家团）",

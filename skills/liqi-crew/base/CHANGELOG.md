@@ -21,6 +21,22 @@
 
 ---
 
+## 7.5.4 — 2026-11-30（全面审视：台词口径统一、废止机制清残、子包溯源刷新）
+
+**① 规则矛盾（两处高危）**
+- **「台词三写」清残**：7.4.0 改一写优先时只改了 SKILL.md 与可执行性审计 §六，八份分册仍把三写当铁律（工作流第 1/3 步、情绪表演层、术语对照表、投放面参数总表、质控层、Seedance 2.0/2.5 适配、MiniMaxH3 适配）。16 处统一为「一写优先（时间轴拍内）；声音设计不重抄，无声段留 `对白：无`；两处都写须逐字一致」，2.5 模板示例删掉重抄行。
+- crew `liqi-storyboard.md` 仍把 v6.4.0 废止的「段末补 1 秒接戏全景」当必读＋自检必选，整节重写为现行跨段衔接四机制。
+
+**② 过期口径**：README-索引与路由 / 术语文档的码数按 `00_规则总表.md` 机器实数校正（W-COMBAT 十一码、W-MU 九码、H3 21 码、check_prompt 85 码、selftest 155 组、索引 128 条目）；三份 THIRD-PARTY-NOTICES 清出旧名与 6.19.8 版本列；资产层分册导航补空行。
+
+**③ 子包溯源刷新（非重写）**：CHANGELOG 6.19.9–7.5.3 仅 6.23.0 分册触及 cast / lens / script 源文，token 级核对零语义增量——27 文件版本口径刷到 7.5.3、cast 来源按分册重定向并补登 2 分册、SYNCED / vocab 哈希重算；style 包 `style-registry.seed.json` 还原为 HEAD 格式（语义不变）。crew 升 1.6.1，`base/` 镜像主包。
+
+**④ 2.5 面新判据（吸收自 `jutsuhq/higgsfield-seedance-prompt-skill`，MIT，用自己的话落）**：`Seedance2.5适配.md` §六第 6~8 条——生成内硬切必须高差切（同换角度与景别，低差切成叠化）、单向状态、速度感不靠主体模糊；人工判据不进机检。其节拍 / 对白数量预算未收（与节拍声明体系冲突）。
+
+**⑤ 安装副本**：`sync_copies.py` + `deploy_install.py --prune` 偿还 D3，三副本 0 ERROR。
+
+**验证**：`run_all_checks.ps1 --full` 35/35；scan_conflicts 0E/0W；check_rule_table 216/216；子包自测 style 34 / move 29 / cast 28 / lens 57 / script 84 全过；check_crew 1.6.1 / base 7.5.4。
+
 ## 7.5.3 — 2026-11-28（独立主包发行维护）
 
 **① 包体边界**

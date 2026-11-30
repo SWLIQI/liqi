@@ -1,6 +1,6 @@
 # 第三方内容与许可声明
 
-本仓库（超级liqi提示词 / liqi）自身以 **MIT** 许可发布，全文见 [LICENSE](LICENSE)。
+本仓库（liqi-video-forge / liqi）自身以 **MIT** 许可发布，全文见 [LICENSE](LICENSE)。
 
 `references/external/` 下收录了若干开源项目的文件，用于横向调研与互证。这些文件**原样未改**，
 仅在文件头加了来源与许可注记。**版权归各自作者所有，按其原始许可分发。**
@@ -45,6 +45,7 @@
 | whatyun/shuohao-skills | Apache-2.0 | 方法论参考：质量门阈值（主角组 1-5 / 叙事道具 ≤8）与 liqi 桥接上游（script_json_to_liqi.py）；未收编其内容 |
 | chatfire-AI/huobao-drama | CC BY-NC-SA | 方法论借鉴：关键道具准入门三问与场景去重键——NC 与 MIT 冲突，未复制其任何内容，判定逻辑已在资产层第五节用自己的话重写 |
 | OSideMedia/higgsfield-ai-prompt-skill | MIT | 工程派代表，评审后未收编 |
+| jutsuhq/higgsfield-seedance-prompt-skill | MIT | 方法论借鉴（2026-11-30 全面审视）：Seedance 2.5 生成内硬切须同换角度与景别（低差切成叠化）、破坏/位移单向状态、速度感不靠主体模糊——三条判据用自己的话落进 `Seedance2.5适配.md` §六第 6~8 条；其节拍/对白数量预算与 @图/@视频句式未收编（liqi 已有节拍声明与素材职责体系，不建第二事实源） |
 | smixs/visual-skills | CC BY 4.0 | 理论派代表，评审后未收编 |
 | cclank/lanshu-awesome-ai-video-kit | 未核实 | 未收编内容则无需许可，只记结论 |
 | billpar/ai-cinematic-pipeline | 未核实 | 同上 |
@@ -339,7 +340,7 @@ copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+copies or substantial portions of the Software. 
 
 ATTRIBUTION REQUIREMENT / 署名要求:
 Any distribution, modification, or use of this Software, in whole or in part,

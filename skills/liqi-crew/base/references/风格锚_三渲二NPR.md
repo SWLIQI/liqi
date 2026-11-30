@@ -283,3 +283,4 @@ Upbeat or epic scoring depending on the scene, clear rhythmic accents, no muddy 
 | 出片不对 | `失败诊断与返修映射.md` + `h3-shot-iteration` skill |
 | 去立体化扫描 | **不要跑 `dedupe_style.py --style ink-wash-2d`**（那份词表是手绘轨的，会删掉本轨的阴影与体积），按 §9.1 手工清 |
 | 风格选型与 id 查表 | `风格路由表.md`；数值一律回查 L0 注册表 的 `npr-celshaded-3d` 条目，不抄本文件副本 |
+

@@ -1,6 +1,6 @@
 # liqi-video-forge
 
-![version](https://img.shields.io/badge/version-v7.5.3-A63A24?style=flat-square) ![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square) ![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)
+![version](https://img.shields.io/badge/version-v7.5.4-A63A24?style=flat-square) ![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square) ![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)
 
 [中文版 README](README.md) · **English**
 
@@ -16,7 +16,7 @@ instead of patching them afterwards.
 git clone https://github.com/SWLIQI/liqi-video-forge   # repo root is the skill; drop into skills/ as liqi-video-forge
 ```
 
-Current version **v7.5.3**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.
+Current version **v7.5.4**. The repository root is the main pack; `skills/` contains the independent expert crew and five specialization packs.
 
 > **Names**: the skill `name` is `liqi-video-forge`. The old Chinese brand name is retired; where historical documents still mention it, read it as `liqi-video-forge`.
 
@@ -28,8 +28,8 @@ Current version **v7.5.3**. The repository root is the main pack; `skills/` cont
 
 | What you want | Where | Version |
 |---|---|---|
-| **Main pack** (full Step -1 ~ Step 6 pipeline) | repository root, entry [`SKILL.md`](SKILL.md) | v7.5.3 |
-| **Seven-role expert crew** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.0 |
+| **Main pack** (full Step -1 ~ Step 6 pipeline) | repository root, entry [`SKILL.md`](SKILL.md) | v7.5.4 |
+| **Seven-role expert crew** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.1 |
 | Character consistency self-check (4-View sheet, face / wardrobe / interlock) | [`skills/liqi-cast/`](skills/liqi-cast/SKILL.md) | 0.2.2 |
 | 50 pre-filled style anchors (hex / camera / break modes) | [`skills/liqi-style/`](skills/liqi-style/SKILL.md) | 0.2.2 |
 | 8×3 scene-type camera skeletons (three hard blocks) | [`skills/liqi-move/`](skills/liqi-move/SKILL.md) | 0.2.1 |
@@ -38,7 +38,7 @@ Current version **v7.5.3**. The repository root is the main pack; `skills/` cont
 | Index of the six sub-packs | [`skills/README.md`](skills/README.md) | — |
 | Release history | [`CHANGELOG.md`](CHANGELOG.md) | — |
 
-The main pack, expert crew and five specialization packs are independent skill directories. The crew bundles `base/` bound to main pack v7.5.3; the specialization packs still extract fields from the main pack and can verify provenance with `check_sync.mjs`:
+The main pack, expert crew and five specialization packs are independent skill directories. The crew bundles `base/` bound to main pack v7.5.4; the specialization packs still extract fields from the main pack and can verify provenance with `check_sync.mjs`:
 
 ```bash
 node skills/liqi-cast/scripts/check_sync.mjs .
@@ -150,7 +150,7 @@ node scripts/selftest_check_style.mjs     # 10 break-through cases (incl. negati
 node scripts/gates_stats.mjs <dir>
 ```
 
-### Entry-point verification status (v7.5.3)
+### Entry-point verification status (v7.5.4)
 
 `bash scripts/run_all_checks.sh --full` was executed in Git Bash: **35/35 steps passed and 3/3 official samples matched baseline** in package mode. `run_all_checks.ps1` was syntax-checked and its 35-step table passed parity with the bash entry; the full PowerShell run was not executed in this environment.
 
@@ -208,7 +208,7 @@ docs/changelog/          9 archive shards; CHANGELOG.md keeps recent versions an
 examples/                5 sample sets, 31 files; covers Seedance 2.0 / 2.5 and H3
 docs/                    sample-emotion-curve.png
 skills/                  independent expert crew and five specialization packs
-                         ├ liqi-crew/ v1.6.0 (bundles base/ v7.5.3)
+                         ├ liqi-crew/ v1.6.1 (bundles base/ v7.5.4)
                          └ liqi-cast / liqi-style / liqi-move / liqi-lens / liqi-script
 LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / requirements.txt
 ```

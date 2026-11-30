@@ -177,7 +177,7 @@ subject_definitions  →  summary  →  retention_analysis  →  detailed_descri
 | 时间线分镜（【时间轴】段） | 拆成 `[Shot N]`，**一段一镜** | 切点写 `[Shot N] At MM:SS.mmm` |
 | 声音设计 环境层 | `overall_soundscape:` | 一句话概括整片环境音 |
 | 声音设计 动作层 / 呼吸层 / 逼近层 | 对应 `[Shot N]` 内 | 具体声音锚到具体镜 |
-| 声音设计 对白 | `<d>` 内，写在对应 Shot | **只写一次**，见第五节台词三写的变更 |
+| 声音设计 对白 | `<d>` 内，写在对应 Shot | **只写一次**，见第五节台词落位的说明 |
 | 刚性约束 必锁 | `detailed_description` 内正向写 | 必锁用「它是 X」，不写排除式 |
 | 可见性限定式 | `detailed_description` 内 | 只/仅 + 范围，英文同样用限定式 |
 | **Must not 行** | **不进正文**，降级为参数行注释 | H3 无 negative 字段，见第六节 |
@@ -192,7 +192,7 @@ subject_definitions  →  summary  →  retention_analysis  →  detailed_descri
 
 ## 五、台词写法的变更（重要）
 
-liqi 的**台词三写**（时间线段内 + 镜行尾 + 对白行，三处逐字一致）在 H3 面**降为一写**：
+liqi 在 Seedance 面已改为**一写优先**（v7.4.0，原三写废止）；H3 面同样**一写**，且落位固定在 `<d>`：
 
 - 台词只在**对应 Shot 的 `<d>` 里出现一次**。
 - 不要在 summary、retention_analysis、overall_soundscape、non_diegetic_music 里重复台词。
@@ -423,7 +423,7 @@ python scripts/build_board_lite.py <看板源.md> --out <看板.html>
 | 段头 | 【时间轴】0-7s： | `[Shot 1]` / `[Shot N] At 00:03.000,` |
 | 台词 | 「原文」/ {原文} | `<d>[Chinese] 原文</d>` |
 | 说话人 | 角色名（语气/语速） | `(S1)` `(S2)` 按出声顺序，全片复用 |
-| 台词出现次数 | 三写 | **一写**（只在对应 Shot 的 `<d>` 里） |
+| 台词出现次数 | 一写（时间线拍内） | **一写**（只在对应 Shot 的 `<d>` 里） |
 | 素材引用 | `@图片N` + 五分工 | `<Subject N>` 定义内写来源；首帧才单列 `<Picture N>` |
 | 素材上限 | 30 图 | **12 个**（图/视频/音频合计） |
 | 三视图 / 4 View 板 | 可作资产 | **只能当 Subject 定义，绝不能当首帧** |

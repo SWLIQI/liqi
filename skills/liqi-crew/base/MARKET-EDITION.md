@@ -1,6 +1,6 @@
 # 独立主包说明
 
-本包是 `liqi-video-forge v7.5.3` 独立主技能：以 7.5.2 市场版运行核心为权威规则源，合并完整版的 examples、fixtures、release、历史归档与维护自测。
+本包是 `liqi-video-forge v7.5.4` 独立主技能：以 7.5.2 市场版运行核心为权威规则源，合并完整版的 examples、fixtures、release、历史归档与维护自测。
 
 本包**不包含**专家团。七角色专家团是独立 skill `liqi-crew`，需另行安装。
 

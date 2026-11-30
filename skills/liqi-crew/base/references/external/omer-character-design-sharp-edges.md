@@ -42,13 +42,13 @@ Designer starts with costume details, accessories, and textures before the basic
 
   and you'll end up with visual noise that "looks cool" but fails in actual gameplay.
 
-
+  
 
 ### **Solution**
 
   THE SILHOUETTE-FIRST WORKFLOW:
 
-
+  
 
   STEP 1: Block out with solid shapes
 
@@ -58,7 +58,7 @@ Designer starts with costume details, accessories, and textures before the basic
 
     - No details, just mass and proportion
 
-
+  
 
   STEP 2: The Three-Shape Test
 
@@ -68,7 +68,7 @@ Designer starts with costume details, accessories, and textures before the basic
 
     - If you need more than 3-4 shapes, simplify
 
-
+  
 
   STEP 3: The Landmark Test
 
@@ -78,7 +78,7 @@ Designer starts with costume details, accessories, and textures before the basic
 
     - Examples: pointed ears, weapon on back, distinctive hair
 
-
+  
 
   STEP 4: Only then add details
 
@@ -86,7 +86,7 @@ Designer starts with costume details, accessories, and textures before the basic
 
     - Test after each addition: does silhouette still read?
 
-
+  
 
   SILHOUETTE CHECKLIST:
 
@@ -100,7 +100,7 @@ Designer starts with costume details, accessories, and textures before the basic
 
   [ ] Different from other characters in lineup?
 
-
+  
 
 ### **Symptoms**
 
@@ -146,7 +146,7 @@ Every surface has a pattern, every limb has accessories, multiple focal points c
 
   This is the #1 amateur mistake - equating complexity with quality.
 
-
+  
 
   REMEMBER: Mario has red cap, blue overalls, mustache. That's it.
 
@@ -154,13 +154,13 @@ Every surface has a pattern, every limb has accessories, multiple focal points c
 
   The masters know: simplicity = memorability.
 
-
+  
 
 ### **Solution**
 
   THE ELIMINATION AUDIT:
 
-
+  
 
   For every design element, ask:
 
@@ -170,7 +170,7 @@ Every surface has a pattern, every limb has accessories, multiple focal points c
 
   3. Would anyone notice if this was gone? (Remove if no)
 
-
+  
 
   THE 3-3-3 RULE:
 
@@ -180,7 +180,7 @@ Every surface has a pattern, every limb has accessories, multiple focal points c
 
   - Maximum 3 accessory focal points
 
-
+  
 
   FOCAL POINT HIERARCHY:
 
@@ -190,7 +190,7 @@ Every surface has a pattern, every limb has accessories, multiple focal points c
 
   TERTIARY: Everything else supports, doesn't compete
 
-
+  
 
   REDUCTION TECHNIQUE:
 
@@ -202,11 +202,11 @@ Every surface has a pattern, every limb has accessories, multiple focal points c
 
   4. Stop when removal makes it worse
 
-
+  
 
   "If in doubt, leave it out." - Disney principle
 
-
+  
 
 ### **Symptoms**
 
@@ -254,13 +254,13 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
   This is why so many "realistic" characters fail - they look like everyone else.
 
-
+  
 
 ### **Solution**
 
   BLOB-BREAKING TECHNIQUES:
 
-
+  
 
   1. ADD ASYMMETRY
 
@@ -272,7 +272,7 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
      - One-sided accessories
 
-
+  
 
   2. CREATE NEGATIVE SPACE
 
@@ -284,7 +284,7 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
      - Gaps in costume (cutouts, openings)
 
-
+  
 
   3. ADD LANDMARKS
 
@@ -296,7 +296,7 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
      - Distinctive pose/stance
 
-
+  
 
   4. EXAGGERATE ONE FEATURE
 
@@ -308,7 +308,7 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
      - Distinctive leg shape (speedsters)
 
-
+  
 
   THE "COULD THIS BE ANYONE?" TEST:
 
@@ -316,7 +316,7 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
   If they can't describe what makes it unique, it's a blob.
 
-
+  
 
   EXAMPLES OF BLOB-BREAKERS:
 
@@ -328,7 +328,7 @@ Fill character with black and it's just a person-shaped blob with no distinction
 
   - Hollow Knight's horns and cape
 
-
+  
 
 ### **Symptoms**
 
@@ -376,13 +376,13 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   that only works in neutral studio lighting will fail in the real game.
 
-
+  
 
 ### **Solution**
 
   ENVIRONMENT-PROOF PALETTE DESIGN:
 
-
+  
 
   STEP 1: Test in Extremes
 
@@ -394,7 +394,7 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   - High contrast (bright sun, deep shadow)
 
-
+  
 
   STEP 2: Value Contrast
 
@@ -404,7 +404,7 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   - Include at least one very light and one very dark value
 
-
+  
 
   STEP 3: Saturation Anchor
 
@@ -414,7 +414,7 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   - Usually the primary character color
 
-
+  
 
   STEP 4: Hue Distinction
 
@@ -426,7 +426,7 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   - UNLESS contrast through saturation/value
 
-
+  
 
   COMMON FAILURES:
 
@@ -438,7 +438,7 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   - High-saturation everything = eye strain, nothing pops
 
-
+  
 
   THE FIVE-ENVIRONMENT TEST:
 
@@ -446,7 +446,7 @@ Character looks great in concept art lighting but wrong in actual game environme
 
   Readable in all five? Design passes.
 
-
+  
 
 ### **Symptoms**
 
@@ -494,13 +494,13 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
   movement constraints, pivot points, and deformation.
 
-
+  
 
 ### **Solution**
 
   ANIMATION-FRIENDLY DESIGN RULES:
 
-
+  
 
   1. JOINT CLEARANCE
 
@@ -512,7 +512,7 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
      - Test key poses during design: T-pose, crouch, reach, attack
 
-
+  
 
   2. HAIR AND CLOTH PHYSICS
 
@@ -524,7 +524,7 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
      - Rule: If you can't explain how it moves, redesign it
 
-
+  
 
   3. PROPORTION STABILITY
 
@@ -534,7 +534,7 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
      - Extreme poses shouldn't reveal proportion impossibilities
 
-
+  
 
   4. SILHOUETTE IN MOTION
 
@@ -544,7 +544,7 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
      - Test: Would you recognize character mid-attack as black shape?
 
-
+  
 
   5. AVOID DESIGN TRAPS
 
@@ -556,7 +556,7 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
      - Asymmetry that confuses direction (which way are they facing?)
 
-
+  
 
   THE POSE TEST:
 
@@ -574,11 +574,11 @@ Hair clips through body, arms can't reach where needed, proportions distort in m
 
   [ ] Knocked down
 
-
+  
 
   If any pose breaks the design, redesign before it's too late.
 
-
+  
 
 ### **Symptoms**
 
@@ -628,13 +628,13 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
   "I didn't know" is not an excuse for professional designers.
 
-
+  
 
 ### **Solution**
 
   CULTURAL RESPONSIBILITY PROTOCOL:
 
-
+  
 
   1. RESEARCH BEFORE REFERENCING
 
@@ -646,7 +646,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
      - Learn what's been misappropriated before
 
-
+  
 
   2. CONSULT PEOPLE FROM THE CULTURE
 
@@ -658,7 +658,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
      - Don't argue or justify - learn
 
-
+  
 
   3. AVOID COMMON TRAPS
 
@@ -674,7 +674,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
      - Mixing unrelated cultural elements into "ethnic" soup
 
-
+  
 
   4. REPRESENTATION VS APPROPRIATION
 
@@ -684,7 +684,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
      - Ask: Is this character or costume?
 
-
+  
 
   5. WHEN DESIGNING FICTIONAL CULTURES
 
@@ -694,7 +694,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
      - Give cultures complexity, not caricature
 
-
+  
 
   RED FLAGS TO CHECK:
 
@@ -708,7 +708,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
   [ ] Am I qualified to make this design choice?
 
-
+  
 
   WHEN IN DOUBT:
 
@@ -718,7 +718,7 @@ Designer uses cultural clothing, symbols, or features as aesthetic without under
 
   - Err on the side of respect
 
-
+  
 
 ### **Symptoms**
 
@@ -766,13 +766,13 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
   art size has failed its primary purpose - being recognizable during play.
 
-
+  
 
 ### **Solution**
 
   RESOLUTION-TESTED DESIGN:
 
-
+  
 
   STEP 1: Identify Your Scales
 
@@ -782,7 +782,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
   - MAXIMUM: Largest appearance (dialogue, close-up)
 
-
+  
 
   STEP 2: Design at Primary Scale
 
@@ -792,7 +792,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
   - Force yourself to work at actual resolution
 
-
+  
 
   STEP 3: Scale Test Protocol
 
@@ -804,7 +804,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
     - Is facing direction clear?
 
-
+  
 
   At PRIMARY scale (gameplay):
 
@@ -816,7 +816,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
     - Does character stand out from environment?
 
-
+  
 
   At MAXIMUM scale (close-up):
 
@@ -828,7 +828,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
     - Does the design hold up to scrutiny?
 
-
+  
 
   STEP 4: Create Scale-Specific Versions
 
@@ -840,7 +840,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
     - Portrait version: Added detail for close-ups
 
-
+  
 
   COMMON SCALE FAILURES:
 
@@ -852,7 +852,7 @@ Beautiful concept art at 2000px that becomes unreadable at 64px gameplay size
 
   - Asymmetry that's invisible when small
 
-
+  
 
 ### **Symptoms**
 
@@ -902,13 +902,13 @@ Line up your characters and they could be costume variations of the same person
 
   functional game design.
 
-
+  
 
 ### **Solution**
 
   THE LINEUP DIFFERENTIATION TEST:
 
-
+  
 
   Create silhouettes of all main characters side by side.
 
@@ -920,11 +920,11 @@ Line up your characters and they could be costume variations of the same person
 
   - What's the ONE thing that identifies them?
 
-
+  
 
   DIFFERENTIATION DIMENSIONS:
 
-
+  
 
   1. BODY TYPE
 
@@ -936,7 +936,7 @@ Line up your characters and they could be costume variations of the same person
 
      - Include different body builds
 
-
+  
 
   2. SILHOUETTE LANDMARKS
 
@@ -946,7 +946,7 @@ Line up your characters and they could be costume variations of the same person
 
      - Hair, accessories, weapons, clothing shapes
 
-
+  
 
   3. COLOR ASSIGNMENT
 
@@ -956,7 +956,7 @@ Line up your characters and they could be costume variations of the same person
 
      - Color should identify character even in distance
 
-
+  
 
   4. SHAPE LANGUAGE
 
@@ -966,7 +966,7 @@ Line up your characters and they could be costume variations of the same person
 
      - Even within a team, shapes should differ
 
-
+  
 
   5. POSTURE AND STANCE
 
@@ -976,7 +976,7 @@ Line up your characters and they could be costume variations of the same person
 
      - Lineup shouldn't look like clones in different outfits
 
-
+  
 
   DIVERSITY CHECKLIST:
 
@@ -990,7 +990,7 @@ Line up your characters and they could be costume variations of the same person
 
   [ ] Could identify each character in 1 second?
 
-
+  
 
   THE "DESCRIBE QUICKLY" TEST:
 
@@ -998,7 +998,7 @@ Line up your characters and they could be costume variations of the same person
 
   If you need the same words for different characters, redesign.
 
-
+  
 
 ### **Symptoms**
 
@@ -1046,17 +1046,17 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
   lack of quality control. It also makes animation and assets inconsistent.
 
-
+  
 
 ### **Solution**
 
   PROPORTION DOCUMENTATION:
 
-
+  
 
   CREATE A MODEL SHEET WITH:
 
-
+  
 
   1. HEAD-TO-BODY RATIO
 
@@ -1064,7 +1064,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
      - Document precisely: "Character is 6.5 heads tall"
 
-
+  
 
   2. KEY MEASUREMENTS
 
@@ -1078,7 +1078,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
      - Torso length
 
-
+  
 
   3. PROPORTIONAL GUIDES
 
@@ -1088,7 +1088,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
      - All art must match these landmarks
 
-
+  
 
   4. OVERLAYS
 
@@ -1096,7 +1096,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
      - Check all new art against overlay
 
-
+  
 
   COMMON PROPORTION DRIFT:
 
@@ -1108,7 +1108,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
   - "Heroic" poses exaggerate proportions permanently
 
-
+  
 
   STYLE GUIDE ESSENTIALS:
 
@@ -1122,7 +1122,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
   [ ] "Do not" examples of common drift
 
-
+  
 
   THE OVERLAY TEST:
 
@@ -1130,7 +1130,7 @@ Same character has different head sizes, limb lengths, or body shapes in differe
 
   Major deviations = fix or reject.
 
-
+  
 
 ### **Symptoms**
 
@@ -1180,13 +1180,13 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
   cosplay, or emotional connection.
 
-
+  
 
 ### **Solution**
 
   THE "WOULD ANYONE DRAW THIS?" TEST:
 
-
+  
 
   Ask honestly:
 
@@ -1198,11 +1198,11 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
   - What makes this character DIFFERENT from every similar character?
 
-
+  
 
   ANTI-BORING TECHNIQUES:
 
-
+  
 
   1. THE ONE WEIRD THING
 
@@ -1214,7 +1214,7 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
      - Give your character ONE unexpected element
 
-
+  
 
   2. PUSH ONE ELEMENT TO EXTREME
 
@@ -1226,7 +1226,7 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
      - Commit to something
 
-
+  
 
   3. UNEXPECTED COMBINATION
 
@@ -1238,7 +1238,7 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
      - Professional role + unusual visual style
 
-
+  
 
   4. CLEAR OPINION
 
@@ -1248,7 +1248,7 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
      - Commits to a mood, a style, a statement
 
-
+  
 
   5. THE 2-SECOND PITCH
 
@@ -1258,7 +1258,7 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
      - If the pitch is boring, the design is boring
 
-
+  
 
   BORING DESIGN RED FLAGS:
 
@@ -1272,7 +1272,7 @@ Design passes all tests but has no soul, no memorable quality, nothing special
 
   [ ] Designer can't articulate what's special
 
-
+  
 
 ### **Symptoms**
 
@@ -1314,7 +1314,7 @@ Character has rich backstory but design doesn't reflect or communicate it
 
   any text explanation needed.
 
-
+  
 
 ### **Severity**
 
@@ -1328,13 +1328,13 @@ Writer provides detailed character history but design ignores it entirely
 
   VISUAL STORYTELLING AUDIT:
 
-
+  
 
   For each backstory element, ask:
 
   "How does the DESIGN show this?"
 
-
+  
 
   EXAMPLE TRANSLATIONS:
 
@@ -1348,7 +1348,7 @@ Writer provides detailed character history but design ignores it entirely
 
   - "Survivor" → practical clothing, multiple small weapons
 
-
+  
 
   THE SILENT TEST:
 
@@ -1358,7 +1358,7 @@ Writer provides detailed character history but design ignores it entirely
 
   If assumptions don't match backstory, design has failed.
 
-
+  
 
   STORYTELLING LAYERS:
 
@@ -1370,7 +1370,7 @@ Writer provides detailed character history but design ignores it entirely
 
      - Threat level (size, weapons)
 
-
+  
 
   2. DISCOVERABLE (rewards attention)
 
@@ -1380,7 +1380,7 @@ Writer provides detailed character history but design ignores it entirely
 
      - Relationships (matching elements with other characters)
 
-
+  
 
   3. DEEP (for lore hunters)
 
@@ -1390,7 +1390,7 @@ Writer provides detailed character history but design ignores it entirely
 
      - Easter eggs
 
-
+  
 
   CHECKLIST FOR STORY-DESIGN ALIGNMENT:
 
@@ -1406,7 +1406,7 @@ Writer provides detailed character history but design ignores it entirely
 
   [ ] Design communicates emotional state?
 
-
+  
 
 ### **Symptoms**
 
@@ -1421,3 +1421,4 @@ Writer provides detailed character history but design ignores it entirely
   - Concept art requires lengthy explanation
 
 ### **Detection Pattern**
+

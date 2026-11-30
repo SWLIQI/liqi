@@ -1,10 +1,10 @@
 # liqi 子技能目录（monorepo）
 
-主包 `liqi-video-forge` 在仓库根目录，当前版本 **v7.5.3**。这里收录独立专家团和五款专精包；每个目录都是独立 skill，按需取用，不必整套加载。
+主包 `liqi-video-forge` 在仓库根目录，当前版本 **v7.5.4**。这里收录独立专家团和五款专精包；每个目录都是独立 skill，按需取用，不必整套加载。
 
 | 包 | 版本 | 定位 | 入口 | 自测 |
 |---|---|---|---|---|
-| liqi-crew | 1.6.0 | 七角色专家团：定席 + 述文 / 塑形 / 构镜 / 付呈 / 声轨 / 过检，自带 base/ v7.5.3 | [SKILL.md](liqi-crew/SKILL.md) | `npm --prefix skills/liqi-crew test` |
+| liqi-crew | 1.6.1 | 七角色专家团：定席 + 述文 / 塑形 / 构镜 / 付呈 / 声轨 / 过检，自带 base/ v7.5.4 | [SKILL.md](liqi-crew/SKILL.md) | `npm --prefix skills/liqi-crew test` |
 | liqi-cast | 0.2.2 | 角色一致性：4 View 资产板、五官 10 + 服装 6、版本互锁 | [SKILL.md](liqi-cast/SKILL.md) | `node skills/liqi-cast/scripts/selftest.mjs` |
 | liqi-style | 0.2.2 | 50 种已落值风格：挑选、色值/运镜/崩点/九段锚/多面压句 | [SKILL.md](liqi-style/SKILL.md) | `node skills/liqi-style/scripts/selftest.mjs` |
 | liqi-move | 0.2.1 | 8×3 场型运镜骨架；具名复合镜头/抽象词/超纲运镜三类拦截 | [SKILL.md](liqi-move/SKILL.md) | `node skills/liqi-move/scripts/selftest.mjs` |

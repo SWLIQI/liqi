@@ -1,31 +1,52 @@
 # liqi-video-forge
 
-**English README** · 中文版
+[![version](https://img.shields.io/badge/version-v7.5.4-A63A24?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge) [![gates](https://img.shields.io/badge/gates-6%20%C2%B7%200%20blockers-1E6F50?style=flat-square)](https://github.com/SWLIQI/liqi-video-forge#交付前必跑) [![license](https://img.shields.io/badge/license-MIT-17150F?style=flat-square)](LICENSE) [![surfaces](https://img.shields.io/badge/surfaces-Seedance%202.0%2F2.5%20%2B%20H3-7A6E5C?style=flat-square)](#)
 
-把故事、剧本或已有分镜，锻造成**可直接投喂 AI 视频模型的终稿级提示词包**，
+[English README](README.en.md) · **中文版**
+
+![liqi-video-forge：提示词不是写出来的，是编译出来、再过六道门的](assets/README-hero-zh.png)
+
+把故事、剧本或已有分镜，整理成**可直接投喂 AI 视频模型的提示词包**，
 并在上游补齐资产、剧本、表演三层。
 
 A prompt-forging skill that turns a story / screenplay / rough storyboard into
 production-ready prompts for AI video models, with asset, screenplay and acting
 layers built in upstream.
 
-当前版本 **v7.5.3**。本包只包含 `liqi-video-forge` 主技能；七角色专家团是独立 skill `liqi-crew`，不与本包合并发行。
+> **TL;DR** —— 剧本进，镜头包出，中间过六道机器门：**57** 个风格锚（50 已落值）· **69** 个校验脚本 · **6** 道交付门 · **有 ERROR 不许交付**。
+
+```bash
+git clone https://github.com/SWLIQI/liqi-video-forge   # 根目录即主包，放进 skills/，目录名 liqi-video-forge
+```
+
+当前版本 **v7.5.4**。仓库根目录是主包；`skills/` 下另有独立专家团和五款专精包。
 
 > **名字**：skill 的 `name` 是 `liqi-video-forge`。旧中文品牌名已停用；历史文档里的旧称呼按 `liqi-video-forge` 理解即可。
 
+**跳读**：[它解决什么问题](#它解决什么问题) · [交付前必跑](#交付前必跑) · [真实成品](examples/黄金样例_A2_夜巡/包.md) · [目录结构](#目录结构) · [边界](#边界)
+
 ---
 
-## 包内地图
+## 仓库地图
 
 | 你要什么 | 位置 | 版本 |
 |---|---|---|
-| **主包**（Step -1 ~ Step 6 全流程） | 仓库根目录，入口 [`SKILL.md`](SKILL.md) | v7.5.3 |
-| 规则与风格锚 | [`references/`](references/) | 随主包 |
-| 机械校验与维护自测 | [`scripts/`](scripts/) | 随主包 |
-| 正反例与发布台账 | [`fixtures/`](fixtures/) ／ [`release/`](release/) | 随主包 |
+| **主包**（Step -1 ~ Step 6 全流程） | 仓库根目录，入口 [`SKILL.md`](SKILL.md) | v7.5.4 |
+| **七角色专家团** | [`skills/liqi-crew/`](skills/liqi-crew/SKILL.md) | 1.6.1 |
+| 角色一致性自检（4 View 资产板、五官/服装/互锁） | [`skills/liqi-cast/`](skills/liqi-cast/SKILL.md) | 0.2.2 |
+| 50 种已落值风格锚自检（色值/运镜/崩点/多面压句） | [`skills/liqi-style/`](skills/liqi-style/SKILL.md) | 0.2.2 |
+| 8×3 场型运镜骨架（三类强拦截） | [`skills/liqi-move/`](skills/liqi-move/SKILL.md) | 0.2.1 |
+| 镜头表与光（景别/焦段/光位/轴线/配额） | [`skills/liqi-lens/`](skills/liqi-lens/SKILL.md) | 0.2.1 |
+| 剧本门控与台词（五阶门控/七维/语速排期/VO-OS） | [`skills/liqi-script/`](skills/liqi-script/SKILL.md) | 0.2.1 |
+| 六个子包的索引与用法 | [`skills/README.md`](skills/README.md) | — |
 | 版本变更历史 | [`CHANGELOG.md`](CHANGELOG.md) | — |
 
-需要专家团时另行安装 `liqi-crew`。主包不包含 `crew/`、`agents/`、`avatars/` 或团队插件元数据。
+主包、专家团和五款专精包都是独立 skill 目录。专家团自带 `base/`，绑定主包 v7.5.4；五款专精包仍从主包抽取字段，可用 `check_sync.mjs` 核验来源：
+
+```bash
+node skills/liqi-cast/scripts/check_sync.mjs .
+node skills/liqi-crew/scripts/check_crew.mjs
+```
 
 
 ---
@@ -45,6 +66,8 @@ layers built in upstream.
 | 空间层（Step 3）   | 轴线三态、站位四要素、取景半径铁律           |
 | 视听层（Step 3）   | 三任务法则、光色预算、反形容词转译           |
 | 质控层（Step 4）   | P0~P2 三级门禁、三步复验、过审双向闭环      |
+
+![六层落下，六道门收回：剧本 → 资产 → 表演 → 空间 → 视听 → 质控，编译成镜头包，再过六道门](assets/README-pipeline.png)
 
 ### 两条贯穿全流程的信念
 
@@ -152,6 +175,10 @@ node scripts/gates_stats.mjs <目录> [--fail-on-stall]   # 后者给 CI：连�
 
 **有 ERROR 不许交付。**
 
+![黄金样例的真实账本：六道门全跑过，阻断 0，门覆盖 18/18，另 6 条措辞提醒、1 项待人工确认](assets/README-gate-ledger.png)
+
+这张账本是谁跑出来的：完整成品在 [`examples/黄金样例_A2_夜巡/包.md`](examples/黄金样例_A2_夜巡/包.md)，从镜号、出场人物内联、画风压句到光色预算全在文件里，不需要看文档解释。
+
 `check_prompt.mjs` / `check_prompt_h3.mjs` / `check_style.mjs` / `audit_literal.py` / `audit_risk.py`
 六个脚本默认把每次运行写进**被校验文件同目录**的 `.gates.jsonl`（v5.37.1 起含 `audit_project.py` / `audit_contract.py`）（`--no-log` 关闭；写入失败静默跳过，
 绝不影响退出码）。`gates_stats.mjs` 聚合后回答三件事：哪道门最常响（该改的是措辞）、哪道门从没响过
@@ -183,12 +210,12 @@ pip install -r requirements.txt   # matplotlib + pillow，仅两个脚本需要
 
 ```
 SKILL.md                 主 pipeline（Step -1 ~ Step 6）——入口层
-references/              136 份文件（顶层 132 md + 4 JSON；另 external/ 16 份）
+references/              136 份文件（顶层 132 md + 4 JSON；另 external/ 18 个文件）
                          ├ 50 份已落值风格锚 + 1 份风格锚模板
                          ├ 工作流_写镜细则.md ＋ 工作流_交付三步.md
                          ├ 六层规则文件（资产/空间/视听/表演/质控/叙事）
                          ├ 三面适配（MiniMaxH3 / Seedance2.5 / Seedream5）
-                         ├ external/ 16 份第三方参考数据（MIT / MIT-0 / Apache-2.0 / MIT+署名）
+                         ├ external/ 18 个第三方参考文件（MIT / MIT-0 / Apache-2.0 / MIT+署名）
                          └ 术语对照表_glossary.md（中英对照，英文用户从这里进）
 scripts/                 69 个机械校验与工具脚本（14 个 Node + 54 个 Python + 1 个 bash；另有 1 个 PowerShell 入口）
 fixtures/                G3/G4 正反例包与 manifest；好包必绿、坏包必红且红在期望码上
@@ -196,12 +223,15 @@ release/                 releases.json 发布台账 + matrix.json 三模型面�
 docs/changelog/          9 份历史归档片；主 CHANGELOG.md 保留近期版本与归档索引
 examples/                五套样例，共 31 个文件；覆盖 Seedance 2.0 / 2.5 与 H3 面
 docs/                    sample-emotion-curve.png（情绪曲线脚本的输出样例）
+skills/                 独立专家团与五款专精包
+                         ├ liqi-crew/ v1.6.1（自带 base/ v7.5.4）
+                         └ liqi-cast / liqi-style / liqi-move / liqi-lens / liqi-script
 LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / requirements.txt
 ```
 
-**根目录就是主包 `liqi-video-forge` 本体**。七角色专家团是独立 skill `liqi-crew`，本包不包含团队编排器、角色定义、头像或插件元数据。
+**根目录就是主包 `liqi-video-forge` 本体**。`skills/liqi-crew/` 是独立专家团，主包不包含团队编排器、角色定义或头像。
 
-仓库只收 Markdown 源。需要给非技术同事看的 docx / PDF 时，用任意 md 转 docx 工具现场生成即可。
+仓库以 Markdown 源为主，封面与头像按原文件收录。需要给非技术同事看的 docx / PDF 时，用任意 md 转 docx 工具现场生成即可。
 
 ---
 
@@ -283,7 +313,7 @@ LICENSE / THIRD-PARTY-NOTICES.md / README.md / README.en.md / CHANGELOG.md / req
 
 ## 第三方内容
 
-`references/external/` 收录了 16 份开源项目的文件（**MIT / MIT-0 / Apache-2.0 / MIT+署名**，原样未改 + 来源·许可头注），
+`references/external/` 收录了 18 个文件（来自 9 个上游仓库；**MIT / MIT-0 / Apache-2.0 / MIT+署名**，原样未改 + 来源·许可头注），
 用于横向调研与互证。另有调研对象因上游**未声明许可**，本仓库只记来源与自己的结论、不复制其内容。
 
 完整清单、版权行与许可文本见 **THIRD-PARTY-NOTICES.md**。

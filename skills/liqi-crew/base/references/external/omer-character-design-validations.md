@@ -34,7 +34,7 @@ Character design documentation must include silhouette testing evidence
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -46,7 +46,7 @@ Solid black silhouette version included?
 
 Proves silhouette was tested during design
 
-
+  
 
 ---
 
@@ -58,7 +58,7 @@ Silhouette tested at 32px thumbnail size?
 
 Characters must read at minimum gameplay scale
 
-
+  
 
 ---
 
@@ -70,7 +70,7 @@ Character identifiable in silhouette alone?
 
 Core design requirement for recognizable characters
 
-
+  
 
 ---
 
@@ -114,7 +114,7 @@ Design documents should identify distinctive silhouette features
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -126,7 +126,7 @@ At least 2-3 landmark features identified?
 
 Landmarks make character recognizable at any scale
 
-
+  
 
 ---
 
@@ -138,7 +138,7 @@ Landmarks visible in silhouette?
 
 Features that disappear in silhouette don't count
 
-
+  
 
 ---
 
@@ -150,7 +150,7 @@ Asymmetry present in silhouette?
 
 Symmetrical silhouettes are often boring and generic
 
-
+  
 
 ---
 
@@ -192,7 +192,7 @@ Character design should explicitly define shape language choices
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -204,7 +204,7 @@ Primary shape family identified? (circle/square/triangle)
 
 Shape language is foundation of character communication
 
-
+  
 
 ---
 
@@ -216,7 +216,7 @@ Shape choice justified for character personality?
 
 Shape must support character's role and traits
 
-
+  
 
 ---
 
@@ -228,7 +228,7 @@ Shape language consistent throughout design?
 
 Conflicting shapes create visual confusion
 
-
+  
 
 ---
 
@@ -270,7 +270,7 @@ Design must include complete, tested color palette
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -282,7 +282,7 @@ Primary color identified with hex/RGB values?
 
 Precise color specification prevents drift
 
-
+  
 
 ---
 
@@ -294,7 +294,7 @@ Secondary color defined?
 
 Two-color minimum for readable character
 
-
+  
 
 ---
 
@@ -306,7 +306,7 @@ Accent color(s) specified?
 
 Accents add visual interest and focal points
 
-
+  
 
 ---
 
@@ -318,7 +318,7 @@ Color hierarchy established? (primary > secondary > accent)
 
 Hierarchy guides eye and maintains readability
 
-
+  
 
 ---
 
@@ -362,7 +362,7 @@ Colors must be tested in multiple environment conditions
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -374,7 +374,7 @@ Tested in warm lighting (sunset/fire)?
 
 Ensures character reads in warm environments
 
-
+  
 
 ---
 
@@ -386,7 +386,7 @@ Tested in cool lighting (night/ice)?
 
 Ensures character reads in cool environments
 
-
+  
 
 ---
 
@@ -398,7 +398,7 @@ Tested in neutral lighting?
 
 Baseline visibility check
 
-
+  
 
 ---
 
@@ -410,7 +410,7 @@ Tested against common game backgrounds?
 
 Character must stand out from actual environments
 
-
+  
 
 ---
 
@@ -452,7 +452,7 @@ Character must have defined proportions for consistency
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -464,7 +464,7 @@ Head-to-body ratio specified?
 
 Core proportion that defines character style
 
-
+  
 
 ---
 
@@ -476,7 +476,7 @@ Key measurements documented?
 
 Enables consistent reproduction across assets
 
-
+  
 
 ---
 
@@ -488,7 +488,7 @@ Proportion guide/overlay created?
 
 Reference for all future art of this character
 
-
+  
 
 ---
 
@@ -532,7 +532,7 @@ Complete turnaround required for any character to be implemented
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -544,7 +544,7 @@ Front view included?
 
 Primary view for most games
 
-
+  
 
 ---
 
@@ -556,7 +556,7 @@ Side view (3/4 or profile) included?
 
 Essential for 3D modeling and animation
 
-
+  
 
 ---
 
@@ -568,7 +568,7 @@ Back view included?
 
 Often visible in third-person games
 
-
+  
 
 ---
 
@@ -580,7 +580,7 @@ Views use consistent pose?
 
 Allows accurate proportion comparison
 
-
+  
 
 ---
 
@@ -592,7 +592,7 @@ All views at same scale?
 
 Prevents interpretation errors
 
-
+  
 
 ---
 
@@ -636,7 +636,7 @@ Expression sheets must cover minimum required emotions
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -648,7 +648,7 @@ Neutral expression included?
 
 Default state must be defined
 
-
+  
 
 ---
 
@@ -660,7 +660,7 @@ Happy/Joy expression included?
 
 Core positive emotion
 
-
+  
 
 ---
 
@@ -672,7 +672,7 @@ Sad expression included?
 
 Core negative emotion
 
-
+  
 
 ---
 
@@ -684,7 +684,7 @@ Angry expression included?
 
 Combat and frustration states
 
-
+  
 
 ---
 
@@ -696,7 +696,7 @@ Surprised expression included?
 
 Discovery and reaction moments
 
-
+  
 
 ---
 
@@ -738,7 +738,7 @@ Design must be tested at all scales it will appear
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -750,7 +750,7 @@ Tested at icon size (16-32px)?
 
 Minimap, inventory, UI icons
 
-
+  
 
 ---
 
@@ -762,7 +762,7 @@ Tested at gameplay size?
 
 Primary player experience
 
-
+  
 
 ---
 
@@ -774,7 +774,7 @@ Tested at portrait/dialogue size?
 
 Close-up views in conversations
 
-
+  
 
 ---
 
@@ -786,7 +786,7 @@ Scale-specific simplifications documented?
 
 Icon version may need simplified design
 
-
+  
 
 ---
 
@@ -828,7 +828,7 @@ Design must be validated for animation compatibility
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -840,7 +840,7 @@ Range of motion tested for arms?
 
 Arms must reach intended positions without clipping
 
-
+  
 
 ---
 
@@ -852,7 +852,7 @@ Range of motion tested for legs?
 
 Walk/run cycles require full leg movement
 
-
+  
 
 ---
 
@@ -864,7 +864,7 @@ Hair/cloth behavior considered?
 
 Long hair, capes need physics or animation plan
 
-
+  
 
 ---
 
@@ -876,7 +876,7 @@ Key action poses sketched?
 
 Attack, jump, run poses must work with design
 
-
+  
 
 ---
 
@@ -888,7 +888,7 @@ Pivot points and joints marked?
 
 Clarifies rotation points for animators
 
-
+  
 
 ---
 
@@ -930,7 +930,7 @@ Visual design must reflect character's story and personality
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -942,7 +942,7 @@ Design reflects character's role/profession?
 
 Visual role clarity for players
 
-
+  
 
 ---
 
@@ -954,7 +954,7 @@ Design hints at character's past?
 
 Visual storytelling reduces exposition need
 
-
+  
 
 ---
 
@@ -966,7 +966,7 @@ Design communicates personality?
 
 Posture, expression, clothing tell character story
 
-
+  
 
 ---
 
@@ -978,7 +978,7 @@ Design indicates faction/allegiance?
 
 Team identification in gameplay
 
-
+  
 
 ---
 
@@ -1020,7 +1020,7 @@ Characters using cultural elements must undergo review
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -1032,7 +1032,7 @@ Cultural elements researched and documented?
 
 Understanding prevents appropriation
 
-
+  
 
 ---
 
@@ -1044,7 +1044,7 @@ Cultural consultant engaged (if applicable)?
 
 Expert review for sensitive elements
 
-
+  
 
 ---
 
@@ -1056,7 +1056,7 @@ Sacred/religious elements avoided or approved?
 
 Prevents offensive misuse
 
-
+  
 
 ---
 
@@ -1068,7 +1068,7 @@ Stereotypes explicitly avoided?
 
 Harmful stereotypes damage players and reputation
 
-
+  
 
 ---
 
@@ -1112,7 +1112,7 @@ Multiple characters must be visually distinct
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -1124,7 +1124,7 @@ Lineup silhouette test conducted?
 
 Each character must be identifiable in silhouette
 
-
+  
 
 ---
 
@@ -1136,7 +1136,7 @@ Each character has unique primary color?
 
 Color ownership prevents confusion
 
-
+  
 
 ---
 
@@ -1148,7 +1148,7 @@ Body types varied across cast?
 
 Visual diversity and representation
 
-
+  
 
 ---
 
@@ -1160,7 +1160,7 @@ Shape language varied across cast?
 
 Prevents same-y character syndrome
 
-
+  
 
 ---
 
@@ -1204,7 +1204,7 @@ Characters in same faction should share visual elements
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -1216,7 +1216,7 @@ Faction color palette defined?
 
 Shared colors identify faction membership
 
-
+  
 
 ---
 
@@ -1228,7 +1228,7 @@ Faction shape language established?
 
 Shared shapes create visual unity
 
-
+  
 
 ---
 
@@ -1240,7 +1240,7 @@ Recurring motifs/symbols identified?
 
 Symbols reinforce faction identity
 
-
+  
 
 ---
 
@@ -1252,7 +1252,7 @@ Individual characters still distinct within faction?
 
 Unity shouldn't eliminate individuality
 
-
+  
 
 ---
 
@@ -1296,7 +1296,7 @@ Character design documents must include all essential information
 
 ### **Checklist**
 
-
+  
 
 ---
 
@@ -1308,7 +1308,7 @@ Character name and role specified?
 
 Basic identification
 
-
+  
 
 ---
 
@@ -1320,7 +1320,7 @@ Silhouette analysis included?
 
 Core design validation
 
-
+  
 
 ---
 
@@ -1332,7 +1332,7 @@ Color palette with exact values?
 
 Enables accurate reproduction
 
-
+  
 
 ---
 
@@ -1344,7 +1344,7 @@ Shape language defined?
 
 Foundation of character communication
 
-
+  
 
 ---
 
@@ -1356,7 +1356,7 @@ Turnaround or multiple views included?
 
 3D/implementation reference
 
-
+  
 
 ---
 
@@ -1368,7 +1368,7 @@ Scale test results documented?
 
 Proves design works at all needed sizes
 
-
+  
 
 ---
 
@@ -1380,7 +1380,7 @@ Animation considerations noted?
 
 Prevents implementation problems
 
-
+  
 
 ---
 

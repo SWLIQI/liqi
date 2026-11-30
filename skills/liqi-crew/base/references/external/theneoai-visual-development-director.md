@@ -157,10 +157,10 @@ Part 6: 风格参考图矩阵（Mood Board）
 使用方法：
   将5-9张参考图作为Seedance的视觉风格参考，
   在Prompt中注明"match the visual style of reference images"
-
+  
 风格描述词提炼（从参考图中提炼3-5个关键词）：
   示例：从《大鱼海棠》提炼 →
-  "Chinese ink wash base, vibrant jewel tones accent,
+  "Chinese ink wash base, vibrant jewel tones accent, 
    warm lantern light, traditional architecture scale"
 ```
 
