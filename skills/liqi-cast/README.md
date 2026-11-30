@@ -2,7 +2,7 @@
 
 给一个角色设定，产出可直接投喂的 **4 View 资产板**提示词，并机检五官 10 项、服装 6 项、身高、色板与版本互锁词。
 
-从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 的资产层抽出来，只保留"让同一张脸在几十个镜头里不漂"这一件事，**不依赖主包、不依赖三锁**。
+从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 抽出、7.5.3 核对无语义增量 抽出、v7.5.3 核对无语义增量 的资产层抽出来，只保留"让同一张脸在几十个镜头里不漂"这一件事，**不依赖主包、不依赖三锁**。
 
 ## 它解决什么
 
@@ -100,4 +100,4 @@ SYNCED.json                           来源文件哈希与主包版本
 
 ## 许可
 
-MIT。内容改编自 liqi-video-forge v6.19.8（同为 MIT），详见 `THIRD-PARTY-NOTICES.md`。
+MIT。内容改编自 liqi-video-forge v6.19.8 抽出、7.5.3 核对无语义增量 抽出、v7.5.3 核对无语义增量（同为 MIT），详见 `THIRD-PARTY-NOTICES.md`。

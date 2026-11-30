@@ -1,6 +1,6 @@
 # 表演模块（可选）
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/情绪表演层.md`
+> 同步来源：`liqi-video-forge v7.5.3` → `references/情绪表演层.md`
 > 只在**本镜含台词**或**情绪爆发镜**时加载；其余镜不展开。需要脸上具体怎么动（FACS 动作单元）时，回主包 `references/表演层_FACS微表情.md`；本包不复制 29 个 AU。
 
 ## 一、三态写法

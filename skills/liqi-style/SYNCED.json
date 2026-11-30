@@ -1,7 +1,7 @@
 {
- "coreVersion": "6.19.8",
+ "coreVersion": "7.5.3",
  "sources": {
-  "references/style-registry.seed.json": "c4c62c269c8666f272f3a31bf42a4d2f168452a0de02954dcdae6b5b656190e0",
+  "references/style-registry.seed.json": "9645d0028fda0321a90c24a0b66dcafb1825fcde4979fc25ecf5ee768df4bbb3",
   "references/风格锚_LowPoly等距3D.md": "89c253e6b220666c03e730227175508166e0e9d7595a25c32fa99515f5c72d44",
   "references/风格锚_Q版超变形2D.md": "4a092544e507340ebddec68479e797b9b96b7fbe0bee60c5ea6423b8faf09467",
   "references/风格锚_三渲二NPR.md": "be6984f9ddcbcaa60b9553b47dfa1810c3fec9cf023643ee56799901598c4f75",
@@ -30,7 +30,7 @@
   "references/风格锚_极简几何扁平.md": "89f4ed76452be2688ed9d84fd6a5b2e8f07c1963cfe49df7547df57566aa2713",
   "references/风格锚_民俗年画2D.md": "47158ee462a340e5552c252f15a13b754884af3f7ca0cbf26401511a8972fbe4",
   "references/风格锚_民国月份牌.md": "dad530d0aa4f31e1cafaf9dfa2167822df93a779d486f1e5115226353f2e2a7e",
-  "references/风格锚_水墨淡彩2D.md": "a105435cf8af0368c3a601fe8e01f43986499a4726b0676677479829dc16aa92",
+  "references/风格锚_水墨淡彩2D.md": "5d673f87bbd601a9a88553e533517986b28c652725730f1c902c3a483741b521",
   "references/风格锚_汉画像石.md": "65fa4ac86c972d94c01d25bb7dc12668d4161cc1fc868ba861e90025ca760a39",
   "references/风格锚_热血少年漫.md": "e87f5d6a7373137164f39984c981d6c628148c0121fb30df6a399684dee1ee25",
   "references/风格锚_皮影2D.md": "e8c25abaf7790871688bbcee78ec5dd09aa51a9a80a1460202932fbbe0a9eaae",

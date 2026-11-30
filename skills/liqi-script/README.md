@@ -3,7 +3,7 @@
 剧本写完先过五道门：**前提 / 结构 / 因果链 / 实体 / 脚本页**。
 再查台词七维、语速排期、VO/OS 红线与去AI味，输出剧本卡与逐句时长表。
 
-从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 的叙事层、方言与旁白、去AI味、尾钩与筹码账抽出，不依赖主包。
+从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 抽出、7.5.3 核对无语义增量 抽出、v7.5.3 核对无语义增量 的叙事层、方言与旁白、去AI味、尾钩与筹码账抽出，不依赖主包。
 
 ## 运行前提
 
@@ -173,4 +173,4 @@ examples/sync-verified.txt        开发机 4/4 同步核验记录
 
 ## 许可
 
-MIT。4 份来源来自 liqi-video-forge v6.19.8（MIT），详见 `THIRD-PARTY-NOTICES.md`。
+MIT。4 份来源来自 liqi-video-forge v7.5.3（MIT），详见 `THIRD-PARTY-NOTICES.md`。

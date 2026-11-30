@@ -1,6 +1,6 @@
 # VO / OS 与方言标注
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/方言与旁白规程.md`
+> 同步来源：`liqi-video-forge v7.5.3` → `references/方言与旁白规程.md`
 > 方言是参考表，不设门禁；VO/OS 是规则，交付前必过。
 
 ## 一、三个概念先分清

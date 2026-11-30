@@ -10,8 +10,8 @@
 
 | 本包内容 | 来自 | 版本 | 许可 |
 |---|---|---|---|
-| `references/anchors/*.md`（50 份） | `liqi-video-forge/references/风格锚_*.md` | 6.19.8 | MIT |
-| `references/style-registry.seed.json` | 同上 | 6.19.8 | MIT |
+| `references/anchors/*.md`（50 份） | `liqi-video-forge/references/风格锚_*.md` | 7.5.3 | MIT |
+| `references/style-registry.seed.json` | 同上 | 7.5.3 | MIT |
 | `references/ip-notes.local.json` | 本仓库作者撰写的本地合规补丁 | 0.2.2 | MIT |
 | `SKILL.md` / `scripts/*` / `examples/*` | 本仓库作者撰写 | 0.2.2 | MIT |
 

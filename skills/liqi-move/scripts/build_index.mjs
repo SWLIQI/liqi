@@ -109,7 +109,7 @@ const local = count('local');
 
 const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const meta = {
-  coreVersion: '6.19.8',
+  coreVersion: '7.5.3',
   source: 'references/镜头骨架库.md',
   sourceHash: sha(src),
   sceneCount: new Set(scenes.map(s => s.scene)).size,

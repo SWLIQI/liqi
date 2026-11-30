@@ -1,6 +1,6 @@
 # 依赖分级与 4 View 版式
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/资产层_锁定与一致性.md`（一、二节）、`references/4View资产板_模板.md`（一、二节）
+> 同步来源：`liqi-video-forge v7.5.3` → `references/资产层_锁定与一致性.md`（一节）、`references/资产层_4View版式.md`（二节，v6.23.0 分册）、`references/4View资产板_模板.md`（一、二节）
 > 口径以主包为准；本文件只做操作化压缩。
 
 ## 一、先分级，再决定建不建资产链

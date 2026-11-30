@@ -1,6 +1,6 @@
 # 光位与轴线
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/视听层_镜头文法与光色.md`（七节）、`references/轴线与反打规则.md`
+> 同步来源：`liqi-video-forge v7.5.3` → `references/视听层_镜头文法与光色.md`（七节）、`references/轴线与反打规则.md`
 > 光管「真不真」，轴管「左不左」。
 
 ## 一、光：必须有物理来源

@@ -10,10 +10,10 @@
 
 | 本包文件 | 改编自 | 版本 | 许可 |
 |---|---|---|---|
-| `references/01-layout-and-levels.md` | `liqi-video-forge/references/4View资产板_模板.md`、`资产层_锁定与一致性.md` | 6.19.8 | MIT |
-| `references/02-text-locks.md` | `liqi-video-forge/references/资产层_锁定与一致性.md` 第三节 | 6.19.8 | MIT |
-| `references/03-version-interlock.md` | `liqi-video-forge/references/版本拆分与互锁清单.md` | 6.19.8 | MIT |
-| `references/04-feeding-and-rework.md` | `liqi-video-forge/references/4View资产板_模板.md`、`资产层_锁定与一致性.md` | 6.19.8 | MIT |
+| `references/01-layout-and-levels.md` | `liqi-video-forge/references/4View资产板_模板.md`、`资产层_锁定与一致性.md` | 7.5.3 | MIT |
+| `references/02-text-locks.md` | `liqi-video-forge/references/资产层_锁定与一致性.md` 第三节 | 7.5.3 | MIT |
+| `references/03-version-interlock.md` | `liqi-video-forge/references/版本拆分与互锁清单.md` | 7.5.3 | MIT |
+| `references/04-feeding-and-rework.md` | `liqi-video-forge/references/4View资产板_模板.md`、`资产层_锁定与一致性.md` | 7.5.3 | MIT |
 | `SKILL.md` / `scripts/*` / `examples/*` | 本仓库作者撰写 | 0.2.2 | MIT |
 
 上游许可：MIT License，Copyright (c) 2026 liqi-video-forge contributors。

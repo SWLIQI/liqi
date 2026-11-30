@@ -1,6 +1,6 @@
 # 版本互锁与跨集复用
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/版本拆分与互锁清单.md`、`references/资产层_锁定与一致性.md`（四、五节）
+> 同步来源：`liqi-video-forge v7.5.3` → `references/版本拆分与互锁清单.md`、`references/资产层_锁定与一致性.md`（四节）、`references/资产层_身份判定与素材形态.md`（五节，v6.23.0 分册）
 > 编号规则与负面词对照表的完整表格以主包为准，本文件给操作口径。
 
 ## 一、什么时候拆版本

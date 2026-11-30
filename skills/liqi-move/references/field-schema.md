@@ -20,7 +20,7 @@
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `coreVersion` | string | 上游版本，当前 `6.19.8` |
+| `coreVersion` | string | 上游版本，当前 `7.5.3` |
 | `source` | string | 骨架库相对路径 |
 | `sourceHash` | string | 骨架库 sha256，与 `SYNCED.json` 一致 |
 | `sceneCount` | number | 场型数，8 |

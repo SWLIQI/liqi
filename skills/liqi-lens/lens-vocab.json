@@ -1,11 +1,11 @@
 {
-  "coreVersion": "6.19.8",
+  "coreVersion": "7.5.3",
   "sourceHashes": {
-    "视听层_镜头文法与光色.md": "a720adecdf8fb6f1f19ed8904b0ca14430233a02456ee44315a01195ab193124",
-    "光学与空间语言块.md": "8ac6cc9a0a5cf423bc75f21f3451acbed54eb50e1c1339cd4fac2fbe7d60184f",
+    "视听层_镜头文法与光色.md": "928bac67e76c2e768fc92856a0652398467028e3a1867266eba324f1b7bd1e40",
+    "光学与空间语言块.md": "80523b3d36d8423f25ee191734987b7d3943dcbe2a8a531e35239c54d2bfc722",
     "轴线与反打规则.md": "27332be636722cb9f28339d60646d2fa02dc51dc1a3b061cdcf3516d5124d732",
     "分镜配额与机检规范.md": "203db62ef974c96da59fe2377887540db252abb82393d204feaf39a54ba85613",
-    "情绪表演层.md": "f312f57f932b84729e48aab4068904e4ef5688e62cdfe71f226853bec802d42b"
+    "情绪表演层.md": "1054cc7990d884970e0708d061f03215d5ba25ebb0b86aecb4dbd52ddb06a4d5"
   },
   "shotSizes": [
     {
@@ -72,29 +72,132 @@
       "visual": "只有局部占满画面，其余全部融化，可辨的只有材质与微动"
     }
   ],
-  "angles": ["平视", "俯拍", "仰拍", "大俯角", "大仰角", "侧 45°", "侧面", "过肩", "荷兰角", "主观视角"],
-  "fov": [
-    { "deg": 135, "perspective": "广角", "content": "环境动作 · 极端沉浸（仅整拍都是环境动作时）" },
-    { "deg": 107, "perspective": "广角", "content": "环境动作 · 大尺度地理" },
-    { "deg": 84, "perspective": "广角", "content": "面部肖像 · 带环境的亲密特写 / 环境动作 · 宽广" },
-    { "deg": 47, "perspective": "标准", "content": "环境动作 · 纪录片式" },
-    { "deg": 29, "perspective": "长焦", "content": "面部肖像 · 中景肖像 / 细节微距 · 标准" },
-    { "deg": 18, "perspective": "长焦", "content": "面部肖像 · 紧凑情感特写 / 细节微距 / 远距观察" },
-    { "deg": 8, "perspective": "长焦", "content": "面部肖像 · 远距隐藏观察 / 远距观察 · 体育野生动物" }
+  "angles": [
+    "平视",
+    "俯拍",
+    "仰拍",
+    "大俯角",
+    "大仰角",
+    "侧 45°",
+    "侧面",
+    "过肩",
+    "荷兰角",
+    "主观视角"
   ],
-  "perspectives": ["广角", "标准", "长焦"],
-  "moves": ["固定", "横移", "缓推", "后拉", "跟拍", "缓降", "微推"],
-  "bannedNamedMoves": ["滑轨变焦", "甩镜", "摇臂升起", "360 环绕", "希区柯克变焦"],
-  "lightDirections": ["顺光", "侧光", "侧逆光", "逆光", "顶光", "底光"],
-  "tasks": ["改变人物情绪", "实质推进动作", "施加戏剧压力"],
-  "compositions": ["开场 ECU 两极对冲", "中心对称天地立极", "剪影轮廓光", "极端体量对比"],
-  "axisSides": ["左", "右", "轴上"],
-  "transitions": ["中性镜", "运动镜", "插入特写", "重新建轴"],
-  "heavyTechniques": ["滑动变焦", "环绕", "Snorricam", "鱼眼", "升降", "摇臂", "POV"],
+  "fov": [
+    {
+      "deg": 135,
+      "perspective": "广角",
+      "content": "环境动作 · 极端沉浸（仅整拍都是环境动作时）"
+    },
+    {
+      "deg": 107,
+      "perspective": "广角",
+      "content": "环境动作 · 大尺度地理"
+    },
+    {
+      "deg": 84,
+      "perspective": "广角",
+      "content": "面部肖像 · 带环境的亲密特写 / 环境动作 · 宽广"
+    },
+    {
+      "deg": 47,
+      "perspective": "标准",
+      "content": "环境动作 · 纪录片式"
+    },
+    {
+      "deg": 29,
+      "perspective": "长焦",
+      "content": "面部肖像 · 中景肖像 / 细节微距 · 标准"
+    },
+    {
+      "deg": 18,
+      "perspective": "长焦",
+      "content": "面部肖像 · 紧凑情感特写 / 细节微距 / 远距观察"
+    },
+    {
+      "deg": 8,
+      "perspective": "长焦",
+      "content": "面部肖像 · 远距隐藏观察 / 远距观察 · 体育野生动物"
+    }
+  ],
+  "perspectives": [
+    "广角",
+    "标准",
+    "长焦"
+  ],
+  "moves": [
+    "固定",
+    "横移",
+    "缓推",
+    "后拉",
+    "跟拍",
+    "缓降",
+    "微推"
+  ],
+  "bannedNamedMoves": [
+    "滑轨变焦",
+    "甩镜",
+    "摇臂升起",
+    "360 环绕",
+    "希区柯克变焦"
+  ],
+  "lightDirections": [
+    "顺光",
+    "侧光",
+    "侧逆光",
+    "逆光",
+    "顶光",
+    "底光"
+  ],
+  "tasks": [
+    "改变人物情绪",
+    "实质推进动作",
+    "施加戏剧压力"
+  ],
+  "compositions": [
+    "开场 ECU 两极对冲",
+    "中心对称天地立极",
+    "剪影轮廓光",
+    "极端体量对比"
+  ],
+  "axisSides": [
+    "左",
+    "右",
+    "轴上"
+  ],
+  "transitions": [
+    "中性镜",
+    "运动镜",
+    "插入特写",
+    "重新建轴"
+  ],
+  "heavyTechniques": [
+    "滑动变焦",
+    "环绕",
+    "Snorricam",
+    "鱼眼",
+    "升降",
+    "摇臂",
+    "POV"
+  ],
   "bannedGenericWords": [
-    "电影感", "高级感", "大片感", "氛围感", "压迫感", "震撼", "炫酷", "丝滑",
-    "很美", "很帅", "有质感",
-    "cinematic", "beautiful", "high quality", "stunning", "epic"
+    "电影感",
+    "高级感",
+    "大片感",
+    "氛围感",
+    "压迫感",
+    "震撼",
+    "炫酷",
+    "丝滑",
+    "很美",
+    "很帅",
+    "有质感",
+    "cinematic",
+    "beautiful",
+    "high quality",
+    "stunning",
+    "epic"
   ],
   "guardSentences": {
     "广角": "本镜任何部分都不变成长焦肖像，环境在主体周围保持可见，机位保持物理贴近",
@@ -105,8 +208,14 @@
     "minShotsForRatio": 3,
     "minShotsForFov": 4,
     "minShotsForMove": 8,
-    "closeUpShare": [0.25, 0.4],
-    "side45Share": [0.3, 0.4],
+    "closeUpShare": [
+      0.25,
+      0.4
+    ],
+    "side45Share": [
+      0.3,
+      0.4
+    ],
     "sideShareMax": 0.15,
     "bigLowMax": 3,
     "bigHighMax": 3,

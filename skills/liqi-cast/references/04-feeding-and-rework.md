@@ -1,6 +1,6 @@
 # 投喂与返修
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/资产层_锁定与一致性.md`（第二节投喂铁律）、`references/4View资产板_模板.md`（四、五节）
+> 同步来源：`liqi-video-forge v7.5.3` → `references/资产层_4View版式.md`（第二节投喂铁律，v6.23.0 分册）、`references/4View资产板_模板.md`（四、五节）
 
 ## 一、三条投喂铁律
 

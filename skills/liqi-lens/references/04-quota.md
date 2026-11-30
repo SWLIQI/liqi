@@ -1,6 +1,6 @@
 # 分镜配额：11 项区间 + S 码
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/分镜配额与机检规范.md`
+> 同步来源：`liqi-video-forge v7.5.3` → `references/分镜配额与机检规范.md`
 > 本包把能由镜头表 JSON 判断的项做成机检；不能判断的明确标「需人工」。
 
 ## 一、景别九档

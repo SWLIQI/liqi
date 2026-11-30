@@ -10,11 +10,11 @@
 
 | 本包内容 | 改编自 | 版本 | 许可 |
 |---|---|---|---|
-| `references/01-gates.md` | `liqi-video-forge/references/叙事层_剧本门控与台词.md` | 6.19.8 | MIT |
-| `references/02-dialogue.md` | 同上 | 6.19.8 | MIT |
-| `references/03-speech-rate.md` | 同上（第四节语速校准） | 6.19.8 | MIT |
-| `references/04-voiceover.md` | `references/方言与旁白规程.md`、`叙事层_剧本门控与台词.md` | 6.19.8 | MIT |
-| `references/05-deai-and-hooks.md` | `references/去AI味对照清单.md`、`references/尾钩与筹码账.md`、`叙事层_剧本门控与台词.md` | 6.19.8 | MIT |
+| `references/01-gates.md` | `liqi-video-forge/references/叙事层_剧本门控与台词.md` | 7.5.3 | MIT |
+| `references/02-dialogue.md` | 同上 | 7.5.3 | MIT |
+| `references/03-speech-rate.md` | 同上（第四节语速校准） | 7.5.3 | MIT |
+| `references/04-voiceover.md` | `references/方言与旁白规程.md`、`叙事层_剧本门控与台词.md` | 7.5.3 | MIT |
+| `references/05-deai-and-hooks.md` | `references/去AI味对照清单.md`、`references/尾钩与筹码账.md`、`叙事层_剧本门控与台词.md` | 7.5.3 | MIT |
 | `script-vocab.json` / `scripts/*` / `examples/*` | 本仓库作者撰写 | 0.2.1 | MIT |
 
 上游许可：MIT License，Copyright (c) 2026 liqi-video-forge contributors。
@@ -25,7 +25,7 @@
 本包的 `references/01-gates.md` 至 `05-deai-and-hooks.md` 是**改写压缩**，不是逐字节拷贝；哈希用于检测上游是否变化。
 主包升级后：回读对应章节 → 更新本包 references 与 `script-vocab.json` → 重建 `SYNCED.json`。
 
-**4 个上游文件不随包分发**；第三方独立核验需要主包 v6.19.8，把主包放在旁边跑
+**4 个上游文件不随包分发**；第三方独立核验需要主包 v7.5.3，把主包放在旁边跑
 `node scripts/check_sync.mjs <主包目录>`。`examples/sync-verified.txt` 是开发机 4/4 的核验记录。
 96 条中文配音实测原始记录在主包 `叙事层_剧本门控与台词.md` §四，不随本包。
 

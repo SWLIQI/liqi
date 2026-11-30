@@ -1,6 +1,6 @@
 # 去AI味、尾钩与筹码账
 
-> 同步来源：`liqi-video-forge v6.19.8` → `references/去AI味对照清单.md`、`references/尾钩与筹码账.md`、`references/叙事层_剧本门控与台词.md`（五·补、七节）
+> 同步来源：`liqi-video-forge v7.5.3` → `references/去AI味对照清单.md`、`references/尾钩与筹码账.md`、`references/叙事层_剧本门控与台词.md`（五·补、七节）
 
 ## 一、书面腔 → 自然口语
 

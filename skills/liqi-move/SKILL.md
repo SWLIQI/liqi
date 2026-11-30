@@ -9,7 +9,7 @@ license: MIT
 
 # liqi-move · 运镜专精包
 
-从 `liqi-video-forge v6.19.8` 的**镜头骨架库**抽出来的运镜维度：8 个场型 × 3 条骨架 = 24 条。
+从 `liqi-video-forge v7.5.3` 的**镜头骨架库**抽出来的运镜维度：8 个场型 × 3 条骨架 = 24 条。
 不依赖三锁、不依赖主包。
 
 ## 运行前提
@@ -128,7 +128,7 @@ npm test
 
 ## 来源与同步
 
-骨架库与 H3 的用词禁令来自 `liqi-video-forge v6.19.8`（MIT）。
+骨架库与 H3 的用词禁令来自 `liqi-video-forge v7.5.3`（MIT）。
 `SYNCED.json` 记录两个来源文件的哈希；主包升级后跑
 `node scripts/build_index.mjs <主包目录>` 重新生成索引与词表（会逐条回查禁止词），
 再跑 `check_sync.mjs` 确认。主包不在时返回 SKIPPED（跳过 ≠ 通过）。

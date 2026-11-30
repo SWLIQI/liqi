@@ -9,7 +9,7 @@ license: MIT
 
 # liqi-style · 风格专精包
 
-从 `liqi-video-forge v6.19.8` 的 50 份风格锚里抽出来的选择器与参数库。
+从 `liqi-video-forge v7.5.3` 的 50 份风格锚里抽出来的选择器与参数库。
 不依赖三锁、不依赖主包，单独也能用。
 
 ## 运行前提
@@ -131,6 +131,6 @@ node scripts/selftest.mjs
 
 ## 来源与同步
 
-50 份锚与注册表来自 `liqi-video-forge v6.19.8`（MIT），51 个哈希记录在 `SYNCED.json`，实测 51/51 一致。
+50 份锚与注册表来自 `liqi-video-forge v7.5.3`（MIT），51 个哈希记录在 `SYNCED.json`，实测 51/51 一致。
 主包升级后：重拷锚 → `node scripts/build_index.mjs` → `node scripts/check_sync.mjs <主包目录>`。
 主包不在时 `check_sync` 返回 SKIPPED（跳过 ≠ 通过）。

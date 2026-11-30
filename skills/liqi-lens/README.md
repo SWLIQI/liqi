@@ -3,7 +3,7 @@
 把一场戏拆成可执行镜头表：**景别 / 角度 / 视角 / 光位 / 光比 / 轴线 / 时长 / 三任务**。
 输出可直接投喂的镜头卡，并机检轴线与可算的分镜配额（Q2 常规机位需人工）。
 
-从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 的视听层、光学块、轴线规则与配额规范抽出，不依赖主包。
+从 [liqi-video-forge](https://github.com/SWLIQI/liqi-video-forge) v6.19.8 抽出、7.5.3 核对无语义增量 抽出、v7.5.3 核对无语义增量 的视听层、光学块、轴线规则与配额规范抽出，不依赖主包。
 
 ## 运行前提
 
@@ -108,7 +108,7 @@ EN：medium close-up, 45-degree side angle, slow push-in, rain-soaked alley, wom
 - **光比没写会怎样？** 只 WARN，不拦；但镜头卡会少一行。
 - **能直接投喂吗？** 镜头卡里的「画面」和可选 `prompt_en` 就是投喂正文；结构标签给人看。
 - **主包不在怎么同步？** `check_sync` 返回 SKIPPED 并明确跳过 ≠ 通过。
-- **5 个上游哈希怎么核验？** 本包不带上游文件；把主包 v6.19.8 放旁边，跑 `node scripts/check_sync.mjs <主包目录>`，应显示全部一致。
+- **5 个上游哈希怎么核验？** 本包不带上游文件；把主包 v7.5.3 放旁边，跑 `node scripts/check_sync.mjs <主包目录>`，应显示全部一致。
 
 ## 目录
 
@@ -136,4 +136,4 @@ examples/                         合格/不合格样例与输出
 
 ## 许可
 
-MIT。5 份来源来自 liqi-video-forge v6.19.8（MIT），详见 `THIRD-PARTY-NOTICES.md`。
+MIT。5 份来源来自 liqi-video-forge v7.5.3（MIT），详见 `THIRD-PARTY-NOTICES.md`。

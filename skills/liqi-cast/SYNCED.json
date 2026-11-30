@@ -1,8 +1,10 @@
 {
-  "coreVersion": "6.19.8",
+  "coreVersion": "7.5.3",
   "sources": {
-    "references/资产层_锁定与一致性.md": "78f11cbd5f7e43d0bf57efff70ef3659427785ccd9fbce3b684ba414847d6877",
+    "references/资产层_锁定与一致性.md": "b8422d3eba558839991f4cfb5e9c7dd7465f32edd547277251f652537d91e224",
     "references/4View资产板_模板.md": "09a93837d1264b2744ee4c6b9884e5db84fee9aeccd8ff9bce695c8ba3202d40",
-    "references/版本拆分与互锁清单.md": "1e9d1d054452b49f701250cfe3c0b198304066ec9aa6cffc100591151d75708b"
+    "references/版本拆分与互锁清单.md": "1e9d1d054452b49f701250cfe3c0b198304066ec9aa6cffc100591151d75708b",
+    "references/资产层_4View版式.md": "4399bd88cb1fc476a54d2d9ac87fd7f6a4fe699ecf221f0ab601a970462bf769",
+    "references/资产层_身份判定与素材形态.md": "33f8c7e33b58c3595414b5a738bd7c25c6ba231e5adb952fb648ef0ca3ff1044"
   }
 }
